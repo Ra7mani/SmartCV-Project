@@ -1,0 +1,90 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <ng-container *ngIf="currentRole === 'recruiter'">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/recruiter/dashboard" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLinkActive="is-active" routerLink="/recruiter/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Hiring</div><a class="nav-link" routerLinkActive="is-active" routerLink="/recruiter-jobs" data-tooltip="Manage Jobs" data-tooltip-pos="right"><lucide-icon name="briefcase-business" class="lucide"></lucide-icon><span class="nav-label">Manage Jobs</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/candidates" data-tooltip="Candidates" data-tooltip-pos="right"><lucide-icon name="users" class="lucide"></lucide-icon><span class="nav-label">Candidates</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    </ng-container>
+    <ng-container *ngIf="currentRole === 'candidate'">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/dashboard" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLinkActive="is-active" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLinkActive="is-active" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLinkActive="is-active" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLinkActive="is-active" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    </ng-container>
+    <div class="app-main">
+      <ng-container *ngIf="currentRole === 'recruiter'">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="candidates.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search candidates or skills…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>{{ roleSubtitle }}</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      </ng-container>
+      <ng-container *ngIf="currentRole === 'candidate'">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>{{ roleSubtitle }}</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      </ng-container>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Settings</h1><p>Manage your account and appearance.</p></div><div class="page-actions"></div></div>
+        <div class="settings-layout">
+          <nav class="tabs settings-nav" data-tabs="#settingsPanels" role="tablist" aria-label="Settings sections">
+            <button type="button" class="tab is-active" data-tab="account" role="tab"><lucide-icon name="user" class="lucide"></lucide-icon>Account</button><button type="button" class="tab" disabled title="Coming soon"><lucide-icon name="bell" class="lucide"></lucide-icon>Notifications <span class="badge">Coming soon</span></button><button type="button" class="tab" disabled title="Coming soon"><lucide-icon name="languages" class="lucide"></lucide-icon>Language <span class="badge">Coming soon</span></button><button type="button" class="tab" disabled title="Coming soon"><lucide-icon name="shield-check" class="lucide"></lucide-icon>Privacy <span class="badge">Coming soon</span></button>
+            <button type="button" class="tab" data-tab="appearance" role="tab"><lucide-icon name="sun" class="lucide"></lucide-icon>Appearance</button><button type="button" class="tab" data-tab="password" role="tab"><lucide-icon name="lock" class="lucide"></lucide-icon>Password</button></nav>
+          <div id="settingsPanels"><div class="tab-panel is-active" data-panel="account"><section class="card "><div class="card-header"><div><h3><lucide-icon name="user" class="lucide"></lucide-icon>Account</h3><p class="card-sub">Basic account information</p></div></div><div class="card-body"><div class="form-grid"><div class="field span-2"><label class="label">Email</label><input class="input" type="email" [value]="email" readonly></div><div class="field span-2"><label class="label">Role</label><input class="input" [value]="roleLabel" readonly></div></div></div></section>
+              <form class="card mt-6" (ngSubmit)="changeEmail()"><div class="card-header"><div><h3>Change email</h3><p class="card-sub">Your email only changes after you confirm the link sent to the new address.</p></div></div><div class="card-body"><div class="field"><label class="label" for="newEmail">New email</label><input class="input" id="newEmail" name="newEmail" type="email" [(ngModel)]="newEmail" autocomplete="email"></div><button type="submit" class="btn btn-primary mt-4" [disabled]="savingEmail">{{ savingEmail ? 'Sending...' : 'Update email' }}</button></div></form>
+              <section class="card card-pad danger-zone mt-6"><div class="flex justify-between items-center gap-4 wrap"><div><h3 class="text-danger">Delete account</h3><p class="text-sm">Coming soon</p></div><button type="button" class="btn btn-danger" disabled>Delete account</button></div></section></div>
+            <div class="tab-panel" data-panel="appearance"><section class="card "><div class="card-header"><div><h3><lucide-icon name="sun" class="lucide"></lucide-icon>Theme</h3><p class="card-sub">Choose how SmartCV looks</p></div></div><div class="card-body"><div class="theme-options"><button type="button" class="theme-option is-active" data-theme-choice="light"><div class="theme-swatch light"><span></span></div><strong>Light</strong></button><button type="button" class="theme-option" data-theme-choice="dark"><div class="theme-swatch dark"><span></span></div><strong>Dark</strong></button><button type="button" class="theme-option" data-theme-choice="system"><div class="theme-swatch system"></div><strong>System</strong></button></div></div></section></div>
+            <div class="tab-panel" data-panel="password"><form class="card " (ngSubmit)="changePassword()"><div class="card-header"><div><h3><lucide-icon name="lock" class="lucide"></lucide-icon>Change password</h3></div></div><div class="card-body">
+              <div class="field"><label class="label" for="newPassword">New password</label><div class="input-group"><input class="input has-action" id="newPassword" name="newPassword" type="password" [(ngModel)]="newPassword" autocomplete="new-password"><button type="button" class="icon-btn input-action" data-toggle-password aria-label="Show password"><lucide-icon name="eye" class="lucide"></lucide-icon></button></div><p class="hint">At least 8 characters.</p></div>
+              <div class="field"><label class="label" for="confirmPassword">Confirm new password</label><input class="input" id="confirmPassword" name="confirmPassword" type="password" [(ngModel)]="confirmPassword" autocomplete="new-password"></div><button type="submit" class="btn btn-primary mt-6" [disabled]="savingPassword">{{ savingPassword ? 'Updating...' : 'Update password' }}</button></div></form></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+<div class="toast-stack" *ngIf="toastMessage"><div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite"><span class="toast-icon">{{ toastType === 'success' ? '+' : '!' }}</span><div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div><button class="toast-close" type="button" aria-label="Dismiss" (click)="dismissToast()">x</button></div></div>

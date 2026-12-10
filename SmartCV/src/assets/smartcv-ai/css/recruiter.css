@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Recruiter workspace
+   ========================================================================== */
+.status-published { background: var(--success-bg); color: var(--success-text); }
+.status-draft { background: var(--surface-hover); color: var(--text-2); }
+.status-closed { background: var(--danger-bg); color: var(--danger-text); }
+.job-title-cell strong { display: block; font-size: var(--fs-base); }
+.job-title-cell span { font-size: var(--fs-xs); color: var(--muted); }
+.row-actions { display: flex; gap: 2px; justify-content: flex-end; }
+
+.funnel-row { display: grid; grid-template-columns: 110px 1fr 50px; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); padding: 6px 0; }
+.funnel-bar { height: 26px; border-radius: 6px; background: var(--primary); opacity: 0.9; transition: width 900ms var(--ease); }
+
+.cand-toolbar { display: grid; grid-template-columns: 1.3fr 1fr auto auto; gap: var(--s-3); padding: var(--s-4); margin-bottom: var(--s-5); align-items: center; }
+.cand-card { padding: var(--s-5); display: grid; grid-template-columns: 34px auto minmax(0, 1fr) auto; gap: var(--s-4); align-items: center; }
+.cand-card .rank { font-family: var(--font-display); font-weight: 800; color: var(--muted); font-size: var(--fs-lg); text-align: center; }
+.cand-card h3 { font-size: var(--fs-md); }
+.cand-card h3 a:hover { color: var(--primary); }
+.cand-card .sub { font-size: var(--fs-sm); color: var(--muted); }
+.cand-card .cand-bars { display: grid; grid-template-columns: 1fr 1fr; gap: 4px var(--s-5); margin-top: var(--s-3); max-width: 520px; }
+.cand-card .cand-bars .progress-row { grid-template-columns: 76px 1fr 38px; font-size: var(--fs-xs); }
+.cand-card .cand-bars .progress-row + .progress-row { margin-top: 0; }
+.cand-side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
+.shortlist-btn.is-on { background: var(--success-bg); color: var(--success-text); border-color: transparent; }
+
+@media (max-width: 1024px) { .cand-toolbar { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) {
+  .cand-toolbar { grid-template-columns: 1fr; }
+  .cand-card { grid-template-columns: auto minmax(0, 1fr); }
+  .cand-card .rank { display: none; }
+  .cand-side { grid-column: 1 / -1; flex-direction: row; justify-content: space-between; align-items: center; }
+  .cand-card .cand-bars { grid-template-columns: 1fr; }
+}
+
+.shortlist-btn.is-on { background: var(--primary-50); color: var(--primary); border-color: var(--primary); }
+.shortlist-btn:disabled { opacity: .6; cursor: progress; }

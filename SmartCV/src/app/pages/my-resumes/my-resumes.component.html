@@ -1,0 +1,118 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link is-active" routerLink="/my-resumes" aria-current="page" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>My Resumes</h1><p>Upload, preview and choose the resume used for matching and recommendations.</p></div><div class="page-actions"></div></div>
+        <div class="grid grid-main-side">
+          <div class="stack">
+            <section class="card card-pad">
+              <label class="dropzone" for="fileInput" tabindex="0" [class.is-dragover]="isDragOver"
+                (dragover)="onDragOver($event)" (dragleave)="onDragLeave()" (drop)="onDrop($event)">
+                <div class="empty-icon"><lucide-icon name="upload-cloud" class="lucide"></lucide-icon></div>
+                <div><strong>Drop your resume here, or <span class="text-primary">browse</span></strong><p class="text-sm mt-1">PDF or DOCX · up to 5 MB</p></div>
+                <input type="file" id="fileInput" accept=".pdf,.docx" multiple [disabled]="uploading" (change)="onFilesSelected($event)" hidden>
+              </label>
+              <div class="upload-item" *ngIf="uploading"><span class="file-icon pdf">Resume</span><div class="grow"><div class="flex justify-between text-sm"><strong class="truncate">{{ uploadingFileName }}</strong><span class="muted">Uploading…</span></div>
+                <div class="progress progress-sm mt-2"><div class="progress-bar skeleton" style="width:40%"></div></div><div class="hint mt-1">Uploading file…</div></div></div>
+            </section>
+            <section class="card">
+              <div class="card-header"><div><h3><lucide-icon name="file-text" class="lucide"></lucide-icon>Your resumes</h3><p class="card-sub">{{ resumes.length }} Resume{{ resumes.length === 1 ? '' : 's' }} · {{ defaultResume ? '1 default' : '0 default' }}</p></div>
+                <div class="input-group" style="max-width:220px"><lucide-icon name="search" class="lucide"></lucide-icon><input class="input" type="search" placeholder="Filter by name" aria-label="Filter resumes"></div></div>
+              <div class="card-body" style="padding:16px 0 0">
+                <div class="table-wrap" *ngIf="loading">
+                  <table class="table"><thead><tr><th>Name</th><th>Uploaded</th><th>Status</th><th>Size</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody><tr *ngFor="let row of skeletonRows"><td><div class="skeleton skeleton-line" style="width:220px"></div></td><td><div class="skeleton skeleton-line" style="width:90px"></div></td><td><div class="skeleton skeleton-line" style="width:80px"></div></td><td><div class="skeleton skeleton-line" style="width:50px"></div></td><td></td></tr></tbody>
+                  </table>
+                </div>
+                <div class="table-wrap" *ngIf="!loading && resumes.length">
+                  <table class="table"><thead><tr><th>Name</th><th>Uploaded</th><th>Status</th><th>Size</th><th><span class="sr-only">Actions</span></th></tr></thead>
+                    <tbody><tr *ngFor="let resume of resumes"><td><div class="flex items-center gap-3"><span class="file-icon" [ngClass]="resume.mime_type === 'application/pdf' ? 'pdf' : 'docx'">{{ resume.mime_type === 'application/pdf' ? 'PDF' : 'DOCX' }}</span><div style="min-width:0"><div class="list-title truncate" style="max-width:280px">{{ resume.title }}</div>
+                      <div class="list-sub" *ngIf="resume.is_default"><span class="text-primary fw-600">Default</span></div></div></div></td>
+                      <td class="nowrap">{{ formatDate(resume.created_at) }}</td><td><span class="badge badge-dot" [ngClass]="statusClass(resume.status)">{{ statusLabel(resume.status) }}</span></td><td class="nowrap">{{ formatSize(resume.size_bytes) }}</td>
+                      <td><div class="dropdown" style="display:flex;justify-content:flex-end"><button class="icon-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false" [attr.aria-label]="'Actions for ' + resume.title"><lucide-icon name="ellipsis" class="lucide"></lucide-icon></button>
+                        <div class="dropdown-menu" role="menu"><button type="button" class="dropdown-item" data-modal-open="#previewModal" (click)="openPreview(resume)"><lucide-icon name="eye" class="lucide"></lucide-icon>Preview</button>
+                          <a class="dropdown-item" routerLink="/cv-analysis"><lucide-icon name="scan-search" class="lucide"></lucide-icon>View analysis</a><a class="dropdown-item" routerLink="/job-matching"><lucide-icon name="git-compare" class="lucide"></lucide-icon>Match to a job</a>
+                          <button type="button" class="dropdown-item" *ngIf="!resume.is_default" (click)="setDefault(resume)"><lucide-icon name="star" class="lucide"></lucide-icon>Set as default</button><button type="button" class="dropdown-item" (click)="download(resume)"><lucide-icon name="download" class="lucide"></lucide-icon>Download</button>
+                          <div class="dropdown-divider"></div><button type="button" class="dropdown-item danger" data-modal-open="#deleteModal" (click)="deleteTarget = resume"><lucide-icon name="trash-2" class="lucide"></lucide-icon>Delete</button></div></div></td></tr></tbody>
+                  </table>
+                </div>
+                <div class="empty" *ngIf="!loading && resumes.length === 0"><div class="empty-icon"><lucide-icon name="file-text" class="lucide"></lucide-icon></div><h3>No resumes yet</h3><p>Upload a PDF or DOCX resume to get started.</p></div>
+              </div>
+            </section>
+          </div>
+          <div class="stack">
+            <section class="card"><div class="card-header"><div><h3><lucide-icon name="star" class="lucide"></lucide-icon>Default resume</h3><p class="card-sub">Used for matching and recommendations</p></div></div><div class="card-body">
+              <div class="skeleton skeleton-line" style="width:75%" *ngIf="loading"></div>
+              <ng-container *ngIf="!loading && defaultResume as resume">
+                <div class="flex items-center gap-3"><span class="file-icon" [ngClass]="resume.mime_type === 'application/pdf' ? 'pdf' : 'docx'">{{ resume.mime_type === 'application/pdf' ? 'PDF' : 'DOCX' }}</span><div class="grow" style="min-width:0"><div class="list-title truncate">{{ resume.title }}</div><div class="list-sub">{{ formatSize(resume.size_bytes) }} · {{ formatDate(resume.created_at) }}</div></div></div>
+                <div class="flex gap-2 mt-4"><button type="button" class="btn btn-secondary btn-sm grow" data-modal-open="#previewModal" (click)="openPreview(resume)">Preview</button><button type="button" class="btn btn-primary btn-sm grow" (click)="download(resume)">Download</button></div>
+              </ng-container>
+              <div class="empty" *ngIf="!loading && !defaultResume"><p>No default resume selected.</p></div>
+            </div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="lightbulb" class="lucide"></lucide-icon>Tips for a clean upload</h3></div></div><div class="card-body"><ul class="check-list"><li><lucide-icon name="circle-check" class="lucide text-success"></lucide-icon>Export as PDF — avoid scanned images.</li><li><lucide-icon name="circle-check" class="lucide text-success"></lucide-icon>Use standard headings: Experience, Education, Skills.</li>
+              <li><lucide-icon name="circle-check" class="lucide text-success"></lucide-icon>Keep one column, no text inside tables.</li><li><lucide-icon name="circle-check" class="lucide text-success"></lucide-icon>Keep one resume per target role family.</li></ul></div></section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+  <div class="modal-backdrop" id="previewModal" hidden>
+    <div class="modal modal-lg" role="dialog" aria-modal="true" aria-labelledby="previewModal-title">
+      <div class="modal-header"><div><h2 id="previewModal-title">{{ activeResume?.title || 'Preview' }}</h2><p class="card-sub" *ngIf="activeResume">{{ formatSize(activeResume.size_bytes) }} · {{ formatDate(activeResume.created_at) }}</p></div><button class="icon-btn" data-close aria-label="Close"><lucide-icon name="x" class="lucide"></lucide-icon></button></div>
+      <div class="modal-body">
+        <div *ngIf="activeResume?.mime_type === 'application/pdf'">
+          <div class="skeleton skeleton-block" style="height:520px" *ngIf="previewLoading"></div>
+          <div class="cv-preview" style="grid-template-columns:1fr" *ngIf="!previewLoading && previewUrl"><iframe [src]="previewUrl" [title]="'Preview of ' + activeResume?.title"></iframe></div>
+          <p class="text-danger" *ngIf="previewError">{{ previewError }}</p>
+        </div>
+        <div *ngIf="activeResume && activeResume.mime_type !== 'application/pdf'"><p>Preview available after analysis</p><button type="button" class="btn btn-primary mt-4" (click)="download(activeResume)">Download</button></div>
+      </div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-close>Close</button></div>
+    </div>
+  </div>
+  <div class="modal-backdrop" id="deleteModal" hidden>
+    <div class="modal " role="dialog" aria-modal="true" aria-labelledby="deleteModal-title">
+      <div class="modal-header"><div><h2 id="deleteModal-title">Delete this resume?</h2></div><button class="icon-btn" data-close aria-label="Close"><lucide-icon name="x" class="lucide"></lucide-icon></button></div>
+      <div class="modal-body"><p>{{ deleteTarget?.title }} and its analysis will be permanently removed. This cannot be undone.</p></div>
+      <div class="modal-footer"><button class="btn btn-secondary" data-close>Cancel</button><button type="button" class="btn btn-danger" data-close (click)="deleteSelected()">Delete</button></div>
+    </div>
+  </div>
+  <div class="toast-stack" *ngIf="toastMessage">
+    <div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite">
+      <span class="toast-icon">{{ toastType === 'success' ? '✓' : '!' }}</span>
+      <div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div>
+      <button type="button" class="icon-btn" aria-label="Dismiss notification" (click)="dismissToast()">×</button>
+    </div>
+  </div>

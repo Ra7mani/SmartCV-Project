@@ -1,0 +1,57 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link is-active" routerLink="/skill-gap" aria-current="page" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Skill Gap Analysis</h1><p>Compare your skills with a target role and build a learning plan.</p></div><div class="page-actions"><select class="select" aria-label="Target job" style="min-width:280px" [(ngModel)]="selectedJobId" (ngModelChange)="onJobChange()" [disabled]="loading || analyzing"><option value="">{{ loading ? 'Loading…' : 'Choose a target job' }}</option><option *ngFor="let job of jobs" [value]="job.id">{{ job.title }}<ng-container *ngIf="job.company"> ({{ job.company }})</ng-container></option></select></div></div>
+        <p class="muted" *ngIf="analyzing">Analyse en cours…</p>
+        <p class="muted" *ngIf="!match && !analyzing && !loading">Select a job to see your skill gap.</p>
+        <ng-container *ngIf="match">
+        <div class="gap-summary">
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Skills coverage</span><span class="stat-icon green"><lucide-icon name="circle-check" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ coverage }}</span><span class="text-sm muted fw-600">%</span></div><div class="progress" role="progressbar" [attr.aria-valuenow]="coverage" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" [style.width.%]="coverage"></div></div><span class="text-xs muted">{{ matched.length }} / {{ matched.length + missing.length }} skills</span></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Skills to learn</span><span class="stat-icon orange"><lucide-icon name="target" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ missing.length }}</span></div><span class="text-xs muted">{{ requiredMissingCount }} required · {{ missing.length - requiredMissingCount }} preferred</span></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Overall match</span><span class="stat-icon blue"><lucide-icon name="gauge" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ score ?? '–' }}</span><span class="text-sm muted fw-600">/100</span></div><span class="text-xs muted">{{ fitLabel }}</span></div>
+        </div>
+        <div class="grid grid-2 mt-6">
+          <section class="card "><div class="card-header"><div><h3><lucide-icon name="user-check" class="lucide"></lucide-icon>Your current skills</h3><p class="card-sub">Skills from your resume that match this job</p></div></div><div class="card-body"><p class="muted" *ngIf="!matched.length">No matching skills detected.</p><div class="skill-level" *ngFor="let skill of matched"><strong>{{ skill }}</strong><div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="width:100%"></div></div><span class="text-sm muted">Acquise</span></div></div></section>
+          <section class="card "><div class="card-header"><div><h3><lucide-icon name="target" class="lucide"></lucide-icon>Missing skills</h3><p class="card-sub">Ordered by importance for this role</p></div></div><div class="card-body"><p class="muted" *ngIf="!missing.length">No missing skills.</p><div class="missing-skill" *ngFor="let skill of missing"><span class="stat-icon" [class.blue]="!skill.required"><lucide-icon [name]="skill.required ? 'circle-alert' : 'circle-plus'" class="lucide icon-sm"></lucide-icon></span><div class="grow"><strong>{{ skill.name }}</strong><div class="text-xs muted">Resource to be chosen</div></div><span class="badge" [ngClass]="skill.required ? 'badge-danger' : 'badge-info'">{{ skill.required ? 'Required' : 'Preferred' }}</span></div></div></section>
+        </div>
+        <div class="mt-6">
+          <section class="card "><div class="card-header"><div><h3><lucide-icon name="map" class="lucide"></lucide-icon>Learning roadmap</h3><p class="card-sub">{{ doneCount }} / {{ missing.length }} steps completed · required first</p></div></div><div class="card-body"><p class="muted" *ngIf="!missing.length">Nothing to learn for this job.</p><div class="roadmap"><div class="road-step" *ngFor="let skill of missing; let i = index" [class.is-done]="done.has(skill.name)"><span class="week">Step {{ i + 1 }}</span><div class="body"><h4>{{ skill.name }} <span class="badge" [ngClass]="skill.required ? 'badge-danger' : 'badge-info'">{{ skill.required ? 'Required' : 'Preferred' }}</span></h4><p>Resource to be chosen</p><label class="flex items-center gap-2"><input type="checkbox" [checked]="done.has(skill.name)" (change)="toggleDone(skill.name)"> Fait</label></div></div></div></div></section>
+        </div>
+        </ng-container>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+<div class="toast-stack" *ngIf="toastMessage"><div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite"><span class="toast-icon">{{ toastType === 'success' ? '+' : '!' }}</span><div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div><button class="toast-close" type="button" aria-label="Dismiss" (click)="dismissToast()">x</button></div></div>

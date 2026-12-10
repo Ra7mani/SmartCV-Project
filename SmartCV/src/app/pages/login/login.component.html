@@ -1,0 +1,33 @@
+<div class="auth">
+    <div class="auth-panel">
+      <div class="flex justify-between items-center"><a routerLink="/index" class="brand"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <a routerLink="/index" class="btn btn-ghost btn-sm"><lucide-icon name="arrow-left" class="lucide"></lucide-icon>Back to site</a></div>
+      <main class="auth-form-wrap" id="main">
+        <h1>Welcome back</h1>
+        <p>Log in to continue your job search.</p>
+        <div class="social-row">
+          <button type="button" class="btn btn-secondary" data-social="Google"><lucide-icon name="globe" class="lucide"></lucide-icon>Google</button>
+          <button type="button" class="btn btn-secondary" data-social="LinkedIn"><lucide-icon name="linkedin" class="lucide"></lucide-icon>LinkedIn</button>
+        </div>
+        <div class="divider">or continue with email</div>
+        <form id="loginForm" (ngSubmit)="onLogin()">
+          <div class="field" [class.has-error]="errorMessage"><label class="label" for="email">Email</label><input class="input" id="email" name="email" [(ngModel)]="email" type="email" autocomplete="email" placeholder="you&#64;example.com" required><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span>{{ errorMessage }}</span></div></div>
+          <div class="field"><label class="label" for="password">Password <a class="link text-sm" routerLink="/forgot-password">Forgot password?</a></label>
+            <div class="input-group"><input class="input has-action" id="password" name="password" [(ngModel)]="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+              <button type="button" class="icon-btn input-action" data-toggle-password aria-label="Show password"><lucide-icon name="eye" class="lucide"></lucide-icon></button></div><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span></span></div></div>
+          <label class="checkbox mt-4"><input type="checkbox"> Remember my email on this device</label>
+          <button class="btn btn-primary btn-block btn-lg mt-6" type="submit" [disabled]="isLoading">Log in</button>
+        </form>
+        <p class="auth-foot">No account yet? <a routerLink="/register">Create one</a></p>
+      </main>
+    </div>
+    <aside class="auth-aside" aria-hidden="true">
+      <h2>Pick up where you left off.</h2>
+      <p>Your analyses, matches and applications are waiting in your dashboard.</p>
+      <div class="card card-pad">
+        <div class="flex items-center gap-4"><div class="ring" style="width:84px;height:84px" role="img" aria-label="81% "><svg width="84" height="84" viewBox="0 0 84 84"><circle class="ring-track" cx="42.0" cy="42.0" r="38.00" fill="none" stroke-width="8"></circle><circle class="ring-value" cx="42.0" cy="42.0" r="38.00" fill="none" stroke-width="8" style="stroke:var(--success)" stroke-dasharray="238.76" stroke-dashoffset="238.76" data-target="45.36"></circle></svg><div class="ring-label"><div class="ring-num" style="font-size:22px">81<span style="font-size:11px">%</span></div></div></div>
+          <div><span class="fit fit-good">Good Fit</span><h4 class="mt-2">Data Science Intern</h4><p class="text-sm">Novalyn · Remote · demo</p></div></div>
+        <div class="mt-4"><div class="progress-row"><span>Required skills</span><div class="progress"><div class="progress-bar success" data-value="86"></div></div><span class="value" style="color:#fff">86%</span></div></div>
+      </div>
+    </aside>
+  </div>

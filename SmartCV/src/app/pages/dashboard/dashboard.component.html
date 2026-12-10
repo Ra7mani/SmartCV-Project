@@ -1,0 +1,76 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link is-active" routerLink="/dashboard" aria-current="page" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Hello, {{ userFullName }}</h1><p>Here is where your job search stands today.</p></div><div class="page-actions"><a class="btn btn-secondary" routerLink="/my-resumes"><lucide-icon name="upload-cloud" class="lucide"></lucide-icon>Upload resume</a><a class="btn btn-primary" routerLink="/job-matching"><lucide-icon name="git-compare" class="lucide"></lucide-icon>Match a job</a></div></div>
+        <p class="card-sub" *ngIf="loadError">{{ loadError }}</p>
+        <div class="grid grid-4">
+          <div class="card stat"><div class="stat-top"><span class="stat-label">My resumes</span><span class="stat-icon "><lucide-icon name="file-text" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ resumeCount }}</span></div><span class="text-xs muted">Uploaded resumes</span></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Resume quality</span><span class="stat-icon green"><lucide-icon name="gauge" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:80px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ qualityScore ?? '–' }}</span><span class="text-sm muted fw-600">/100</span></div><span class="text-xs muted">Quality estimate — not an ATS score</span></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Active applications</span><span class="stat-icon blue"><lucide-icon name="send" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ activeApplications }}</span></div></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Interviews</span><span class="stat-icon orange"><lucide-icon name="calendar" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ interviews }}</span></div></div>
+        </div>
+        <div class="grid grid-main-side mt-6">
+          <div class="stack">
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="sparkles" class="lucide"></lucide-icon>Recommended jobs</h3><p class="card-sub">Ranked by compatibility with your default resume</p></div><a class="card-link" routerLink="/recommendations">View all<lucide-icon name="arrow-right" class="lucide icon-sm"></lucide-icon></a></div><div class="card-body">
+              <ng-container *ngIf="recommendedLoading"><div class="skeleton skeleton-block" style="height:56px;margin-bottom:12px" *ngFor="let n of [1,2,3]"></div></ng-container>
+              <p class="card-sub" *ngIf="!recommendedLoading && recommendedError">{{ recommendedError }}</p>
+              <p class="card-sub" *ngIf="!recommendedLoading && !recommendedError && !recommended.length">No recommendations yet.</p>
+              <div class="job-row" *ngFor="let item of recommended"><div class="logo-tile" style="background:#6658F5;width:40px;height:40px" aria-hidden="true">{{ item.job.company?.charAt(0) || 'J' }}</div>
+                <div class="grow"><a class="list-title" [routerLink]="['/job-details', item.job.id]">{{ item.job.title }}</a><div class="meta"><span>{{ item.job.company || 'Company' }}</span><span *ngIf="item.job.location"><lucide-icon name="map-pin" class="lucide"></lucide-icon>{{ item.job.location }}</span><span *ngIf="item.job.employment_type"><lucide-icon name="briefcase" class="lucide"></lucide-icon>{{ item.job.employment_type }}</span></div></div>
+                <div class="flex items-center gap-3"><span class="fit" [ngClass]="fitClass(item.match.predicted_class)">{{ fitLabel(item.match.predicted_class) }}</span><span class="match-pill" title="Model-generated compatibility estimate">{{ scorePercent(item.match.score) }}/100</span></div></div>
+            </div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="git-compare" class="lucide"></lucide-icon>Job matching overview</h3><p class="card-sub">{{ loading ? '…' : classTotal }} matches across your resumes</p></div></div><div class="card-body">
+              <div class="skeleton skeleton-block" *ngIf="loading"></div>
+              <ng-container *ngIf="!loading"><div class="bars"><div class="bar-col"><span class="bar-val">{{ classCounts.good_fit }}</span><div class="bar" [style.height.%]="barHeight(classCounts.good_fit)" style="background:var(--success)"></div></div><div class="bar-col"><span class="bar-val">{{ classCounts.potential_fit }}</span><div class="bar" [style.height.%]="barHeight(classCounts.potential_fit)" style="background:var(--warning)"></div></div><div class="bar-col"><span class="bar-val">{{ classCounts.no_fit }}</span><div class="bar" [style.height.%]="barHeight(classCounts.no_fit)" style="background:var(--danger)"></div></div></div><div class="bar-labels"><span>Good Fit</span><span>Potential Fit</span><span>No Fit</span></div></ng-container>
+            </div></section>
+          </div>
+          <div class="stack">
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="zap" class="lucide"></lucide-icon>Quick actions</h3></div></div><div class="card-body"><div class="quick-actions"><a class="quick-action" routerLink="/cv-analysis"><lucide-icon name="scan-search" class="lucide"></lucide-icon>Analyze resume</a><a class="quick-action" routerLink="/job-matching"><lucide-icon name="git-compare" class="lucide"></lucide-icon>Match a job</a>
+              <a class="quick-action" routerLink="/skill-gap"><lucide-icon name="target" class="lucide"></lucide-icon>Skill gap</a></div></div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="clock" class="lucide"></lucide-icon>Recent activity</h3></div></div><div class="card-body">
+              <ng-container *ngIf="loading"><div class="skeleton skeleton-line" style="height:36px;margin-bottom:10px" *ngFor="let n of [1,2,3,4,5]"></div></ng-container>
+              <p class="card-sub" *ngIf="!loading && !activities.length">No activity yet.</p>
+              <div class="activity-item" *ngFor="let activity of activities"><span class="stat-icon"><lucide-icon [name]="activity.icon" class="lucide"></lucide-icon></span><div><p>{{ activity.prefix }} <strong>{{ activity.title }}</strong></p><time>{{ activity.date | date:'MMM d, HH:mm' }}</time></div></div>
+            </div></section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>

@@ -1,0 +1,71 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link is-active" routerLink="/recommendations" aria-current="page" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+  <div class="page-header"><div><h1>Recommended for you</h1><p>Compatibility score estimated by the model &mdash; not a probability of being hired.</p></div>
+    <div class="page-actions"><label class="field"><span class="label">Resume used</span><select class="select" [value]="selectedResumeId" (change)="onResumeChange($event)" [disabled]="!resumes.length">
+      <option *ngFor="let resume of resumes" [value]="resume.id">{{ resume.title }}{{ resume.is_default ? ' (default)' : '' }}</option>
+    </select></label></div>
+  </div>
+  <section class="card search-bar" style="grid-template-columns:1fr auto" aria-label="Filters">
+    <label class="flex items-center gap-3 text-sm"><span class="nowrap fw-600">Minimum score</span><input type="range" min="0" max="100" step="5" [(ngModel)]="minimumScore" aria-label="Minimum score"><span class="fw-600">{{ minimumScore }}/100</span></label>
+    <select class="select" aria-label="Classe" [(ngModel)]="fitFilter"><option value="">All classes</option><option value="good_fit">Good Fit</option><option value="potential_fit">Potential Fit</option><option value="no_fit">No Fit</option></select>
+  </section>
+  <p class="text-sm muted mb-4" *ngIf="response">{{ response.total_jobs }} jobs &middot; {{ response.newly_computed }} matches computed</p>
+  <div class="card card-pad" *ngIf="loading" aria-live="polite"><p class="fw-600">Computing matches&hellip;</p>
+    <div class="skeleton mt-4" *ngFor="let row of skeletonRows"><div class="skeleton-line" style="width:45%"></div><div class="skeleton-line" style="width:80%"></div></div>
+  </div>
+  <div class="job-list" *ngIf="!loading && filteredItems.length">
+    <article class="card rec-card" *ngFor="let item of filteredItems; let i = index">
+      <div class="rec-rank">{{ i + 1 }}</div>
+      <div class="logo-tile" style="width:44px;height:44px" aria-hidden="true">{{ item.job.company?.charAt(0) || 'J' }}</div>
+      <div style="min-width:0"><h3><a [routerLink]="['/job-details', item.job.id]">{{ item.job.title }}</a></h3>
+        <div class="job-meta"><span>{{ item.job.company || 'Company' }}</span><span *ngIf="item.job.location"><lucide-icon name="map-pin" class="lucide"></lucide-icon>{{ item.job.location }}</span><span *ngIf="item.job.employment_type"><lucide-icon name="briefcase" class="lucide"></lucide-icon>{{ item.job.employment_type }}</span></div>
+        <div class="chips mt-3"><span class="chip chip-match" *ngFor="let skill of item.match.matched_skills">{{ skill }}</span><span class="chip chip-missing" *ngFor="let skill of item.match.missing_skills">{{ skill }}</span></div>
+      </div>
+      <div class="job-card-side"><span class="fit" [ngClass]="fitClass(item.match.predicted_class)">{{ fitLabel(item.match.predicted_class) }}</span>
+        <span class="match-pill" title="Score estimated by the model">{{ scorePercent(item.match.score) }}/100</span>
+        <div class="job-card-actions"><button type="button" class="btn btn-secondary btn-sm" [class.is-saved]="savedJobs.has(item.job.id)" [attr.aria-pressed]="savedJobs.has(item.job.id)" [disabled]="savingJobs.has(item.job.id)" (click)="toggleSaved(item.job.id)">{{ savedJobs.has(item.job.id) ? 'Saved' : 'Save job' }}</button><a class="btn btn-secondary btn-sm" [routerLink]="['/job-details', item.job.id]">View job</a><a class="btn btn-primary btn-sm" [routerLink]="['/matching-report', item.match.id]">Rapport</a></div>
+      </div>
+    </article>
+  </div>
+  <section class="card card-pad text-center" *ngIf="!loading && !filteredItems.length"><h3>No jobs to display</h3><p class="muted mt-2">Try changing your filters or selecting another resume.</p></section>
+  <div class="flex justify-center mt-4" *ngIf="!loading && (response?.pending ?? 0) > 0"><button type="button" class="btn btn-primary" (click)="calculateMore()">Compute more ({{ response?.pending }})</button></div>
+</main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+  <div class="toast-stack" *ngIf="toastMessage"><div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite">
+    <span class="toast-icon">{{ toastType === 'success' ? '+' : '!' }}</span><div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div>
+    <button class="toast-close" type="button" aria-label="Dismiss" (click)="dismissToast()">x</button></div></div>

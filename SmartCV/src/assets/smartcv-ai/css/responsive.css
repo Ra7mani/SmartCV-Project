@@ -1,0 +1,103 @@
+/* ==========================================================================
+   Responsive rules (desktop-first)
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-main-side { grid-template-columns: minmax(0, 1fr) 320px; }
+  .jobs-layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .kanban { grid-template-columns: repeat(7, minmax(240px, 1fr)); }
+}
+
+@media (max-width: 1024px) {
+  /* Sidebar becomes an off-canvas drawer */
+  .sidebar { transform: translateX(-100%); width: var(--sidebar-w) !important; box-shadow: var(--shadow-lg); }
+  .sidebar-open .sidebar { transform: none; }
+  .app-main, .sidebar-collapsed .app-main { margin-left: 0; }
+  .sidebar-collapsed .sidebar .brand-text, .sidebar-collapsed .sidebar .nav-label, .sidebar-collapsed .sidebar .nav-heading,
+  .sidebar-collapsed .sidebar .role-card, .sidebar-collapsed .sidebar .nav-link .badge { display: revert; }
+  .sidebar-collapsed .sidebar .nav-link { justify-content: flex-start; padding: 0 var(--s-3); }
+  .sidebar-collapsed .sidebar .sidebar-brand { justify-content: space-between; padding: 0 var(--s-4) 0 var(--s-5); }
+  .sidebar-collapsed .sidebar .sidebar-brand .collapse-btn { display: inline-grid; }
+  .expand-btn { display: none !important; }
+  .nav-link[data-tooltip]::after { display: none; }
+  .topbar .menu-btn { display: inline-grid; }
+
+  .grid-main-side, .grid-side-main, .analysis-top { grid-template-columns: minmax(0, 1fr); }
+  .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jobs-layout { grid-template-columns: minmax(0, 1fr); }
+  .filters-panel { display: none; }
+  .filters-panel.is-open { display: block; }
+  .filters-toggle { display: inline-flex !important; }
+  .chat-layout { grid-template-columns: minmax(0, 1fr); }
+  .chat-history { display: none; }
+  .report-grid { grid-template-columns: minmax(0, 1fr); }
+
+  /* Landing */
+  .site-links { display: none; }
+  .site-nav .menu-toggle { display: inline-grid; }
+  .mobile-panel.is-open { display: flex; flex-direction: column; gap: var(--s-1); padding: var(--s-3) var(--s-6) var(--s-5); border-top: 1px solid var(--border); background: var(--surface); }
+  .mobile-panel a:not(.btn) { padding: 10px 0; font-weight: 600; color: var(--text-2); }
+  .feature-grid, .testimonials, .pricing { grid-template-columns: repeat(2, 1fr); }
+  .split { grid-template-columns: 1fr; gap: var(--s-10); }
+  .split > .card { order: 2; }
+  .mockup-body { grid-template-columns: 1fr; }
+  .mockup-side { display: none; }
+  .auth { grid-template-columns: 1fr; }
+  .auth-aside { display: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 720px) {
+  :root { --fs-2xl: 1.5rem; }
+  .page { padding: var(--s-6) var(--s-4) var(--s-12); }
+  .topbar { padding: 0 var(--s-4); gap: var(--s-2); }
+  .topbar-search .kbd, .hide-sm { display: none !important; }
+  .profile-btn { padding: 2px; margin-left: 0; }
+  .grid-2, .grid-3, .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3); }
+  .stat { padding: var(--s-4); gap: var(--s-2); }
+  .stat-value { font-size: 1.5rem; }
+  .segmented { display: flex; width: 100%; }
+  .segmented button { flex: 1; justify-content: center; white-space: nowrap; padding: 0 6px; }
+  .segmented button .lucide { display: none; }
+  .span-2, .form-grid .span-2 { grid-column: auto; }
+  .page-header { align-items: flex-start; }
+  .page-header h1 { font-size: 1.375rem; }
+  .page-actions { width: 100%; }
+  .page-actions .btn { flex: 1; }
+  .card-pad { padding: var(--s-5); }
+  .card-header { padding: var(--s-4) var(--s-5) 0; }
+  .card-body { padding: var(--s-4) var(--s-5) var(--s-5); }
+  .modal-body { padding: var(--s-5); }
+  .notif-menu { width: calc(100vw - 32px); right: -60px; }
+  .toast-stack { left: var(--s-4); right: var(--s-4); bottom: var(--s-4); }
+  .toast { min-width: 0; max-width: none; }
+  .progress-row { grid-template-columns: 100px 1fr 40px; }
+  .table th, .table td { padding: 10px var(--s-3); }
+  .hide-mobile { display: none !important; }
+
+  .hero { padding: var(--s-12) 0 var(--s-8); }
+  .mockup { margin-top: var(--s-10); }
+  .mockup-main { grid-template-columns: 1fr; padding: var(--s-4); }
+  .mockup-main .full { grid-column: auto; }
+  .section { padding: var(--s-16) 0; }
+  .feature-grid, .testimonials, .pricing, .steps { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .auth-panel { padding: var(--s-5); }
+  .social-row { grid-template-columns: 1fr; }
+  .cta-band { padding: var(--s-10) var(--s-5); }
+
+  .kanban { grid-template-columns: repeat(7, 82vw); }
+  .score-hero { flex-direction: column; text-align: center; }
+  .score-hero .score-meta { align-items: center; }
+  .job-card-actions .btn { flex: 1; }
+  .chat-input-row { flex-wrap: wrap; }
+}
+
+@media print {
+  .sidebar, .topbar, .demo-banner, .page-actions, .no-print, .toast-stack, .sidebar-overlay { display: none !important; }
+  .app-main { margin: 0 !important; }
+  .page { padding: 0; max-width: none; }
+  body { background: #fff; }
+  .card { box-shadow: none; break-inside: avoid; }
+}

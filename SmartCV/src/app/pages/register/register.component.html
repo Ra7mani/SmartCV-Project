@@ -1,0 +1,42 @@
+<div class="auth">
+    <div class="auth-panel">
+      <div class="flex justify-between items-center"><a routerLink="/index" class="brand"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <a routerLink="/index" class="btn btn-ghost btn-sm"><lucide-icon name="arrow-left" class="lucide"></lucide-icon>Back to site</a></div>
+      <main class="auth-form-wrap" id="main">
+        <h1>Create your account</h1>
+        <p>Start with a free resume analysis.</p>
+        <div class="social-row">
+          <button type="button" class="btn btn-secondary" data-social="Google"><lucide-icon name="globe" class="lucide"></lucide-icon>Google</button>
+          <button type="button" class="btn btn-secondary" data-social="LinkedIn"><lucide-icon name="linkedin" class="lucide"></lucide-icon>LinkedIn</button>
+        </div>
+        <div class="divider">or continue with email</div>
+        <form id="registerForm" (ngSubmit)="onRegister()">
+          <div class="form-grid">
+            <div class="field"><label class="label" for="first">First name</label><input class="input" id="first" name="firstName" [(ngModel)]="firstName" autocomplete="given-name" required><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span></span></div></div>
+            <div class="field"><label class="label" for="last">Last name</label><input class="input" id="last" name="lastName" [(ngModel)]="lastName" autocomplete="family-name" required><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span></span></div></div>
+          </div>
+          <div class="field mt-4" [class.has-error]="errorMessage"><label class="label" for="email">Email</label><input class="input" id="email" name="email" [(ngModel)]="email" type="email" autocomplete="email" placeholder="you&#64;example.com" required><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span>{{ errorMessage }}</span></div></div>
+          <div class="field"><label class="label" for="role">I am a…</label><select class="select" id="role" name="role" [(ngModel)]="role"><option value="candidate">Job seeker</option><option value="recruiter">Recruiter</option></select></div>
+          <div class="field"><label class="label" for="password">Password</label>
+            <div class="input-group"><input class="input has-action" id="password" name="password" [(ngModel)]="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" required>
+              <button type="button" class="icon-btn input-action" data-toggle-password aria-label="Show password"><lucide-icon name="eye" class="lucide"></lucide-icon></button></div>
+            <div class="pw-strength" data-level="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <ul class="pw-rules" id="pwRules"><li data-rule="len"><lucide-icon name="circle" class="lucide"></lucide-icon>8+ characters</li><li data-rule="upper"><lucide-icon name="circle" class="lucide"></lucide-icon>Uppercase letter</li><li data-rule="num"><lucide-icon name="circle" class="lucide"></lucide-icon>Number</li><li data-rule="sym"><lucide-icon name="circle" class="lucide"></lucide-icon>Symbol</li></ul>
+            <div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span></span></div></div>
+          <div class="field"><label class="checkbox"><input type="checkbox"> I agree to the Terms and Privacy Policy (placeholders)</label><div class="error-text"><lucide-icon name="circle-alert" class="lucide icon-sm"></lucide-icon><span></span></div></div>
+          <button class="btn btn-primary btn-block btn-lg mt-6" type="submit" [disabled]="isLoading">Create account</button>
+          <p class="text-sm muted" role="status" *ngIf="successMessage">{{ successMessage }}</p>
+        </form>
+        <p class="auth-foot">Already have an account? <a routerLink="/login">Log in</a></p>
+      </main>
+    </div>
+    <aside class="auth-aside" aria-hidden="true">
+      <h2>Understand your resume. Find the right role.</h2>
+      <p>Explainable matching between your resume and the jobs you want — with the skills to work on next.</p>
+      <div class="card card-pad">
+        <div class="flex items-center gap-4"><div class="ring" style="width:84px;height:84px" role="img" aria-label="81% "><svg width="84" height="84" viewBox="0 0 84 84"><circle class="ring-track" cx="42.0" cy="42.0" r="38.00" fill="none" stroke-width="8"></circle><circle class="ring-value" cx="42.0" cy="42.0" r="38.00" fill="none" stroke-width="8" style="stroke:var(--success)" stroke-dasharray="238.76" stroke-dashoffset="238.76" data-target="45.36"></circle></svg><div class="ring-label"><div class="ring-num" style="font-size:22px">81<span style="font-size:11px">%</span></div></div></div>
+          <div><span class="fit fit-good">Good Fit</span><h4 class="mt-2">Data Science Intern</h4><p class="text-sm">Novalyn · Remote · demo</p></div></div>
+        <div class="mt-4"><div class="progress-row"><span>Required skills</span><div class="progress"><div class="progress-bar success" data-value="86"></div></div><span class="value" style="color:#fff">86%</span></div></div>
+      </div>
+    </aside>
+  </div>

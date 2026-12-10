@@ -1,0 +1,49 @@
+/* ==========================================================================
+   Job matching + matching report
+   ========================================================================== */
+.match-layout { display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: var(--s-5); align-items: start; }
+.match-form { position: sticky; top: calc(var(--topbar-h) + 20px); }
+.match-form .textarea { min-height: 260px; font-size: var(--fs-sm); }
+.char-count { font-size: var(--fs-xs); color: var(--muted); text-align: right; }
+
+.score-hero { display: flex; align-items: center; gap: var(--s-8); padding: var(--s-6); }
+.score-meta { display: flex; flex-direction: column; gap: var(--s-2); align-items: flex-start; }
+.score-meta h2 { font-size: var(--fs-xl); }
+.prob-row { display: grid; grid-template-columns: 100px 1fr 44px; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); }
+.prob-row + .prob-row { margin-top: 8px; }
+
+.skill-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.skill-col { padding: var(--s-4); border-radius: var(--r); border: 1px solid var(--border); }
+.skill-col h4 { display: flex; align-items: center; gap: 6px; margin-bottom: var(--s-3); font-size: var(--fs-sm); }
+.skill-col h4 .badge { margin-left: auto; }
+.skill-col.match h4 { color: var(--success-text); }
+.skill-col.partial h4 { color: var(--warning-text); }
+.skill-col.missing h4 { color: var(--danger-text); }
+
+.compat { display: flex; gap: var(--s-4); align-items: center; }
+.compat .grow p { font-size: var(--fs-sm); }
+.factor-table td:last-child, .factor-table th:last-child { text-align: right; }
+.waiting { min-height: 520px; display: grid; place-items: center; }
+
+/* Report */
+.report { max-width: 980px; margin: 0 auto; }
+.report-head { display: flex; justify-content: space-between; gap: var(--s-6); padding: var(--s-8); border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.report-head .grow h2 { font-size: var(--fs-2xl); margin: var(--s-2) 0 var(--s-1); }
+.report-section { padding: var(--s-6) var(--s-8); }
+.report-section + .report-section { border-top: 1px solid var(--border); }
+.report-section > h3 { margin-bottom: var(--s-4); display: flex; align-items: center; gap: var(--s-2); }
+.report-section > h3 .lucide { color: var(--primary); }
+.report-grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-6); }
+.report-foot { padding: var(--s-5) var(--s-8); background: var(--surface-2); border-top: 1px solid var(--border); font-size: var(--fs-xs); color: var(--muted); border-radius: 0 0 var(--r-lg) var(--r-lg); }
+
+@media (max-width: 1100px) { .match-layout { grid-template-columns: minmax(0, 1fr); } .match-form { position: static; } }
+@media (max-width: 720px) {
+  .skill-cols { grid-template-columns: minmax(0, 1fr); }
+  .report-head, .report-section { padding: var(--s-5); }
+}
+@media print {
+  .report { max-width: none; }
+  .report .card { border: 0; }
+}
+.skill-col .chip { white-space: normal; height: auto; min-height: 28px; padding: 4px 10px; line-height: 1.35; }
+.score-hero { flex-wrap: wrap; }

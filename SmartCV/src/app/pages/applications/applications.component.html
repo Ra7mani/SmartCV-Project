@@ -1,0 +1,109 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link" routerLink="/job-matching" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link is-active" routerLink="/applications" aria-current="page" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Application Tracker</h1><p>Track saved jobs and follow every update on your applications.</p></div><div class="page-actions"><div class="input-group" style="width:240px"><lucide-icon name="search" class="lucide"></lucide-icon><input class="input" type="search" placeholder="Filter applications" aria-label="Filter applications" [(ngModel)]="filter"></div></div></div>
+        <div class="grid grid-4" style="margin-bottom:24px"><div class="card stat"><div class="stat-top"><span class="stat-label">Total</span><span class="stat-icon "><lucide-icon name="layers" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ total }}</span></div></div><div class="card stat"><div class="stat-top"><span class="stat-label">In progress</span><span class="stat-icon blue"><lucide-icon name="send" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ stats.inProgress }}</span></div></div><div class="card stat"><div class="stat-top"><span class="stat-label">Interviews</span><span class="stat-icon orange"><lucide-icon name="calendar" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ stats.interviews }}</span></div></div><div class="card stat"><div class="stat-top"><span class="stat-label">Offers</span><span class="stat-icon green"><lucide-icon name="award" class="lucide icon-sm"></lucide-icon></span></div><div class="stat-value"><span>{{ stats.offers }}</span></div></div></div>
+        <div class="card" style="margin-bottom:24px;padding:16px" *ngIf="latestUpdates.length">
+          <h3 style="font-size:var(--fs-sm);margin-bottom:8px">Latest updates</h3>
+          <ul class="latest-updates" style="list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px">
+            <li class="flex items-center justify-between gap-2 text-sm" *ngFor="let update of latestUpdates">
+              <span>{{ update.company }}<ng-container *ngIf="update.company"> &middot; </ng-container>{{ update.title }} &rarr; <span class="badge" [ngClass]="statusBadgeClass(update.status)">{{ statusLabel(update.status) }}</span></span>
+              <span class="muted text-xs">{{ relativeTime(update.changed_at) }}</span>
+            </li>
+          </ul>
+        </div>
+        <div class="kanban" data-kanban-managed (scroll)="closeMenu()">
+          <div class="kanban-col" *ngFor="let column of columns">
+            <div class="kanban-head"><span class="dot" [style.background]="column.color"></span><h3>{{ column.label }}</h3><span class="badge">{{ count(column.key) }}</span></div>
+            <div class="kanban-list" [class.is-over]="dragOverColumn === column.key" (dragover)="onDragOver($event, column.key)" (dragleave)="dragOverColumn = null" (drop)="onDrop($event, column.key)">
+              <div class="k-card" *ngFor="let card of cardsOf(column.key); trackBy: trackById" [attr.draggable]="isDraggable(card) ? 'true' : null" [style.cursor]="isDraggable(card) ? 'grab' : 'pointer'" [class.is-dragging]="draggedId === card.id" (dragstart)="onDragStart($event, card)" (dragend)="onDragEnd()" (click)="onCardClick(card)">
+                <div class="flex justify-between gap-2"><div style="min-width:0"><h4>{{ card.title }}</h4><div class="company">{{ card.company }}</div>
+                  <div class="muted text-xs" *ngIf="card.kind === 'application'" style="margin-top:2px">Updated {{ relativeTime(card.lastChange) }}</div></div>
+                  <button type="button" class="icon-btn" style="width:28px;height:28px" aria-label="Card actions" aria-haspopup="true" [attr.aria-expanded]="menuCard?.id === card.id" (click)="toggleMenu($event, card)"><lucide-icon name="ellipsis" class="lucide icon-sm"></lucide-icon></button></div>
+                <div class="note" *ngIf="card.notes" style="display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">{{ card.notes }}</div>
+                <div class="k-foot"><span class="flex items-center gap-1"><lucide-icon name="calendar" class="lucide icon-sm"></lucide-icon>{{ card.date | date:'MMM d' }}</span><span class="flex items-center gap-1" *ngIf="card.location"><lucide-icon name="map-pin" class="lucide icon-sm"></lucide-icon>{{ card.location }}</span></div>
+                <div style="margin-top:8px" *ngIf="card.status"><span class="badge" [ngClass]="statusBadgeClass(card.status)">{{ statusLabel(card.status) }}</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>
+<app-modal [open]="notesModalOpen" (close)="closeNotes()">
+  <form class="modal" role="dialog" aria-modal="true" aria-labelledby="notesModal-title" (ngSubmit)="saveNotes()">
+    <div class="modal-header"><div><h2 id="notesModal-title">Edit notes</h2><p class="card-sub">{{ notesCard?.title }}<ng-container *ngIf="notesCard?.company"> &middot; {{ notesCard?.company }}</ng-container></p></div><button type="button" class="icon-btn" (click)="closeNotes()" aria-label="Close"><lucide-icon name="x" class="lucide"></lucide-icon></button></div>
+    <div class="modal-body"><div class="field"><label class="label" for="notesField">Notes <span class="muted">{{ notesDraft.length }}/{{ notesMax }}</span></label><textarea class="textarea" id="notesField" name="notes" rows="8" [(ngModel)]="notesDraft" [attr.maxlength]="notesMax"></textarea></div></div>
+    <div class="modal-footer"><button type="button" class="btn btn-secondary" (click)="closeNotes()">Cancel</button><button type="submit" class="btn btn-primary" [disabled]="savingNotes">{{ savingNotes ? 'Saving...' : 'Save' }}</button></div>
+  </form>
+</app-modal>
+<div class="card-menu dropdown-menu" role="menu" *ngIf="menuCard as card" [ngStyle]="menuStyle" (click)="$event.stopPropagation()">
+  <ng-container *ngIf="card.kind === 'saved'; else appMenu">
+    <button type="button" class="dropdown-item" role="menuitem" (click)="openNotes(card)"><lucide-icon name="pencil" class="lucide"></lucide-icon>Edit notes</button>
+    <button type="button" class="dropdown-item" role="menuitem" (click)="viewJob(card)"><lucide-icon name="eye" class="lucide"></lucide-icon>View job</button>
+    <button type="button" class="dropdown-item" role="menuitem" *ngIf="card.column === 'saved'" (click)="closeMenu(); moveCard(card, 'to_apply')"><lucide-icon name="arrow-right" class="lucide"></lucide-icon>Move to To apply</button>
+    <button type="button" class="dropdown-item" role="menuitem" *ngIf="card.column === 'to_apply'" (click)="closeMenu(); moveCard(card, 'saved')"><lucide-icon name="arrow-left" class="lucide"></lucide-icon>Move to Saved</button>
+    <button type="button" class="dropdown-item" role="menuitem" (click)="viewJob(card)"><lucide-icon name="send" class="lucide"></lucide-icon>Apply</button>
+    <div class="dropdown-divider"></div>
+    <button type="button" class="dropdown-item danger" role="menuitem" (click)="remove(card)"><lucide-icon name="trash-2" class="lucide"></lucide-icon>Remove</button>
+  </ng-container>
+  <ng-template #appMenu>
+    <button type="button" class="dropdown-item" role="menuitem" (click)="openUpdates(card)"><lucide-icon name="history" class="lucide"></lucide-icon>View updates</button>
+    <button type="button" class="dropdown-item" role="menuitem" (click)="viewJob(card)"><lucide-icon name="eye" class="lucide"></lucide-icon>View job</button>
+    <ng-container *ngIf="canWithdraw(card)">
+      <div class="dropdown-divider"></div>
+      <button type="button" class="dropdown-item danger" role="menuitem" (click)="withdraw(card)"><lucide-icon name="undo-2" class="lucide"></lucide-icon>Withdraw</button>
+    </ng-container>
+  </ng-template>
+</div>
+<div class="drawer-backdrop" *ngIf="drawerCard as card" [class.is-open]="drawerOpen" (click)="closeDrawer()">
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="updatesDrawer-title" (click)="$event.stopPropagation()">
+    <div class="modal-header"><div><h2 id="updatesDrawer-title">{{ card.title }}</h2><p class="card-sub">{{ card.company }}</p></div><button type="button" class="icon-btn" (click)="closeDrawer()" aria-label="Close"><lucide-icon name="x" class="lucide"></lucide-icon></button></div>
+    <div class="modal-body">
+      <div class="flex items-center gap-2" style="margin-bottom:16px"><span class="muted text-sm">Current status</span><span class="badge" *ngIf="card.status" [ngClass]="statusBadgeClass(card.status)">{{ statusLabel(card.status) }}</span></div>
+      <p class="muted text-sm" *ngIf="drawerLoading">Loading updates...</p>
+      <p class="text-sm" *ngIf="drawerError">{{ drawerError }}</p>
+      <p class="muted text-sm" *ngIf="!drawerLoading && !drawerError && !drawerHistory.length">No updates yet.</p>
+      <ol class="timeline" *ngIf="drawerHistory.length">
+        <li class="timeline-item" *ngFor="let step of drawerHistory">
+          <span class="timeline-dot"></span>
+          <div><strong>{{ statusLabel(step.status) }}</strong><div class="muted text-xs">{{ step.changed_at | date:'MMM d, h:mm a':undefined:'en-US' }}</div></div>
+        </li>
+      </ol>
+    </div>
+  </aside>
+</div>
+<div class="toast-stack" *ngIf="toastMessage"><div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite"><span class="toast-icon">{{ toastType === 'success' ? '+' : '!' }}</span><div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div><button class="toast-close" type="button" aria-label="Dismiss" (click)="dismissToast()">x</button></div></div>

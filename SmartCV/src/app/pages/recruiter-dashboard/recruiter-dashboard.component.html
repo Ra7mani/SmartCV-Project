@@ -1,0 +1,75 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link is-active" routerLink="/recruiter-dashboard" aria-current="page" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Hiring</div><a class="nav-link" routerLink="/recruiter-jobs" data-tooltip="Manage Jobs" data-tooltip-pos="right"><lucide-icon name="briefcase-business" class="lucide"></lucide-icon><span class="nav-label">Manage Jobs</span></a><a class="nav-link" routerLink="/candidates" data-tooltip="Candidates" data-tooltip-pos="right"><lucide-icon name="users" class="lucide"></lucide-icon><span class="nav-label">Candidates</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="candidates.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search candidates or skills…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Recruiter</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              
+              <a class="dropdown-item" routerLink="/settings" [queryParams]="{ role: 'recruiter' }"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to job seeker</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Hiring overview</h1><p>Your open roles, candidates and pipeline at a glance.</p></div><div class="page-actions"><a class="btn btn-secondary" routerLink="/candidates"><lucide-icon name="users" class="lucide"></lucide-icon>Review candidates</a><a class="btn btn-primary" routerLink="/recruiter-jobs"><lucide-icon name="plus" class="lucide"></lucide-icon>Create job</a></div></div>
+        <p class="card-sub" *ngIf="loadError">{{ loadError }}</p>
+        <div class="grid grid-4">
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Published jobs</span><span class="stat-icon "><lucide-icon name="briefcase-business" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ publishedJobs.length }}</span></div></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Applications received</span><span class="stat-icon blue"><lucide-icon name="users" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ received }}</span></div></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">New applications</span><span class="stat-icon orange"><lucide-icon name="inbox" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ newCount }}</span></div></div>
+          <div class="card stat"><div class="stat-top"><span class="stat-label">Shortlisted</span><span class="stat-icon green"><lucide-icon name="user-check" class="lucide icon-sm"></lucide-icon></span></div>
+            <div class="skeleton skeleton-line" style="width:60px;height:32px" *ngIf="loading"></div><div class="stat-value" *ngIf="!loading"><span>{{ shortlisted }}</span></div></div>
+        </div>
+        <div class="grid grid-main-side mt-6">
+          <div class="stack">
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="trending-up" class="lucide"></lucide-icon>Applications per week</h3><p class="card-sub">All your jobs, last 8 weeks</p></div></div><div class="card-body">
+              <div class="skeleton skeleton-block" style="height:220px" *ngIf="loading"></div>
+              <svg *ngIf="!loading" class="svg-chart" viewBox="0 0 600 220" preserveAspectRatio="none" role="img" aria-label="Line chart">
+                <ng-container *ngFor="let line of gridLines"><line class="grid-line" x1="28" x2="590" [attr.y1]="line.y" [attr.y2]="line.y"></line><text class="axis-label" x="0" [attr.y]="line.y + 4">{{ line.value }}</text></ng-container>
+                <text class="axis-label" *ngFor="let point of weeks" [attr.x]="point.x" y="214" text-anchor="middle">{{ point.label }}</text>
+                <path class="area" [attr.d]="areaPath" style="fill:var(--primary)"></path>
+                <path class="chart-line is-drawn" [attr.d]="linePath" style="stroke:var(--primary)"></path>
+                <circle class="dot" *ngFor="let point of weeks" [attr.cx]="point.x" [attr.cy]="point.y" r="4" style="fill:var(--primary)"><title>Applications: {{ point.count }}</title></circle>
+              </svg></div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="briefcase-business" class="lucide"></lucide-icon>Published jobs</h3></div><a class="card-link" routerLink="/recruiter-jobs">Manage<lucide-icon name="arrow-right" class="lucide icon-sm"></lucide-icon></a></div><div class="card-body">
+              <ng-container *ngIf="loading"><div class="skeleton skeleton-line" style="height:40px;margin-bottom:10px" *ngFor="let n of [1,2]"></div></ng-container>
+              <p class="card-sub" *ngIf="!loading && !publishedJobs.length">No published jobs.</p>
+              <div class="job-row" *ngFor="let job of publishedJobs"><div class="stat-icon"><lucide-icon name="briefcase" class="lucide icon-sm"></lucide-icon></div><div class="grow"><div class="list-title">{{ job.title }}</div><div class="meta"><span>{{ job.location || '—' }}<ng-container *ngIf="job.employment_type"> · {{ job.employment_type }}</ng-container></span><span>{{ job.applicants }} application(s)</span></div></div><a class="btn btn-secondary btn-sm" routerLink="/candidates" [queryParams]="{ jobId: job.id }">Candidates</a></div>
+            </div></section>
+          </div>
+          <div class="stack">
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="list-filter" class="lucide"></lucide-icon>Hiring funnel</h3><p class="card-sub">Applications by status</p></div></div><div class="card-body">
+              <div class="skeleton skeleton-block" *ngIf="loading"></div>
+              <ng-container *ngIf="!loading"><div class="funnel-row" *ngFor="let stage of funnelStages"><span>{{ stage.label }}</span><div class="hbar" [style.width.%]="(stage.count / funnelMax) * 100"></div><span class="fw-600" style="text-align:right">{{ stage.count }}</span></div></ng-container>
+            </div></section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>

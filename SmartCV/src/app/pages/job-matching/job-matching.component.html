@@ -1,0 +1,155 @@
+<a class="sr-only" href="#main">Skip to content</a>
+  <div class="app">
+    <aside id="sidebar" class="sidebar" aria-label="Sidebar">
+      <div class="sidebar-brand"><a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+        <button class="icon-btn collapse-btn" data-action="collapse" aria-label="Collapse sidebar"><lucide-icon name="panel-left-close" class="lucide"></lucide-icon></button></div>
+      <nav class="sidebar-scroll" aria-label="Main"><div class="nav-section"><div class="nav-heading">Overview</div><a class="nav-link" routerLink="/dashboard" data-tooltip="Dashboard" data-tooltip-pos="right"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon><span class="nav-label">Dashboard</span></a></div><div class="nav-section"><div class="nav-heading">Your resume</div><a class="nav-link" routerLink="/my-resumes" data-tooltip="My Resumes" data-tooltip-pos="right"><lucide-icon name="file-text" class="lucide"></lucide-icon><span class="nav-label">My Resumes</span></a><a class="nav-link" routerLink="/cv-analysis" data-tooltip="Resume Analysis" data-tooltip-pos="right"><lucide-icon name="scan-search" class="lucide"></lucide-icon><span class="nav-label">Resume Analysis</span></a></div><div class="nav-section"><div class="nav-heading">Jobs</div><a class="nav-link is-active" routerLink="/job-matching" aria-current="page" data-tooltip="Job Matching" data-tooltip-pos="right"><lucide-icon name="git-compare" class="lucide"></lucide-icon><span class="nav-label">Job Matching</span></a><a class="nav-link" routerLink="/jobs" data-tooltip="Job Search" data-tooltip-pos="right"><lucide-icon name="briefcase" class="lucide"></lucide-icon><span class="nav-label">Job Search</span></a><a class="nav-link" routerLink="/recommendations" data-tooltip="Recommended" data-tooltip-pos="right"><lucide-icon name="sparkles" class="lucide"></lucide-icon><span class="nav-label">Recommended</span></a><a class="nav-link" routerLink="/skill-gap" data-tooltip="Skill Gap" data-tooltip-pos="right"><lucide-icon name="target" class="lucide"></lucide-icon><span class="nav-label">Skill Gap</span></a></div><div class="nav-section"><div class="nav-heading">Tools</div><a class="nav-link" routerLink="/applications" data-tooltip="Applications" data-tooltip-pos="right"><lucide-icon name="square-kanban" class="lucide"></lucide-icon><span class="nav-label">Applications</span></a></div><div class="nav-section"><div class="nav-heading">Account</div><a class="nav-link" routerLinkActive="is-active" routerLink="/profile" data-tooltip="Profile" data-tooltip-pos="right"><lucide-icon name="user" class="lucide"></lucide-icon><span class="nav-label">Profile</span></a><a class="nav-link" routerLinkActive="is-active" routerLink="/settings" data-tooltip="Settings" data-tooltip-pos="right"><lucide-icon name="settings" class="lucide"></lucide-icon><span class="nav-label">Settings</span></a></div></nav>
+      <div class="sidebar-footer">
+        <button class="nav-link w-full expand-btn" data-action="collapse" aria-label="Expand sidebar"><lucide-icon name="panel-left-open" class="lucide"></lucide-icon></button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header id="topbar" class="topbar">
+        <button class="icon-btn menu-btn" data-action="mobile-menu" aria-label="Open menu"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+        <form class="topbar-search" role="search" action="jobs.html">
+          <label class="input-group"><lucide-icon name="search" class="lucide"></lucide-icon><span class="sr-only">Search</span>
+            <input class="input" type="search" placeholder="Search jobs, skills, companies…"><span class="kbd" aria-hidden="true">/</span></label>
+        </form>
+        <div class="topbar-actions">
+          <button class="icon-btn" data-action="theme" data-theme-icon aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+          <div class="dropdown">
+            <button class="profile-btn" data-dropdown-trigger aria-haspopup="true" aria-expanded="false">
+              <span class="avatar avatar-sm">{{ userInitials }}</span><span class="who hide-sm"><strong>{{ userFullName }}</strong><span>Job seeker</span></span><lucide-icon name="chevron-down" class="lucide icon-sm muted hide-sm"></lucide-icon></button>
+            <div class="dropdown-menu" role="menu">
+              <div class="dropdown-header"><strong>{{ userFullName }}</strong><div class="text-xs muted">{{ userEmail }}</div></div>
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" routerLink="/profile"><lucide-icon name="user" class="lucide"></lucide-icon>Profile</a>
+              <a class="dropdown-item" routerLink="/settings"><lucide-icon name="settings" class="lucide"></lucide-icon>Settings</a>
+              <a class="dropdown-item" routerLink="/recruiter-dashboard"><lucide-icon name="repeat" class="lucide"></lucide-icon>Switch to recruiter</a>
+              <div class="dropdown-divider"></div>
+              <button type="button" class="dropdown-item danger" (click)="logout()"><lucide-icon name="log-out" class="lucide"></lucide-icon>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </header>
+      <main id="main" class="page">
+        <div class="page-header"><div><h1>Job Matching</h1><p>Paste a job description to estimate how well your resume matches it, and why.</p></div></div>
+        <div class="match-layout">
+          <section class="card match-form">
+            <form class="card-body" style="padding-top:24px" (ngSubmit)="runMatch()">
+              <div class="field"><label class="label" for="cvPick">Resume</label><select class="select" id="cvPick" name="resumeId" [value]="selectedResumeId" (change)="onResumeChange($event)">
+                <option value="">Choose a resume</option><option *ngFor="let resume of resumes" [value]="resume.id">{{ resume.title }}{{ resume.is_default ? ' (default)' : '' }}</option>
+              </select></div>
+              <div class="field"><span class="label">Job description</span>
+                <div class="segmented" role="tablist" data-tabs="#jdPanels">
+                  <button type="button" [class.is-active]="source === 'paste'" data-tab="paste" (click)="setSource('paste')"><lucide-icon name="clipboard" class="lucide icon-sm"></lucide-icon>Coller le texte</button>
+                  <button type="button" [class.is-active]="source === 'list'" data-tab="list" (click)="setSource('list')"><lucide-icon name="briefcase" class="lucide icon-sm"></lucide-icon>From jobs</button>
+                </div>
+              </div>
+              <div id="jdPanels" class="mt-3">
+                <div class="tab-panel" [class.is-active]="source === 'paste'" [hidden]="source !== 'paste'" data-panel="paste">
+                  <div class="field"><label class="label" for="jobTitle">Job title</label><input id="jobTitle" name="jobTitle" class="input" type="text" [(ngModel)]="jobTitle" placeholder="Job title"></div>
+                  <div class="field"><label class="label" for="jobDescription">Description (30 characters minimum)</label><textarea id="jobDescription" name="description" class="textarea" [(ngModel)]="description" minlength="30" aria-label="Job description"></textarea>
+                    <div class="flex justify-between items-center"><span class="hint">Paste the full job description.</span><span class="char-count">{{ descriptionLength }} characters</span></div>
+                  </div>
+                </div>
+                <div class="tab-panel" [class.is-active]="source === 'list'" [hidden]="source !== 'list'" data-panel="list">
+                  <div class="field"><label class="label" for="jobPick">Published job</label><select class="select" id="jobPick" name="jobId" [(ngModel)]="selectedJobId">
+                    <option value="">Choose a job</option><option *ngFor="let job of jobs" [value]="job.id">{{ job.title }} — {{ job.company || 'Company not specified' }}</option>
+                  </select><p class="hint" *ngIf="!jobs.length">No published jobs available.</p></div>
+                </div>
+              </div>
+              <button class="btn btn-primary btn-block btn-lg mt-6" type="submit" [disabled]="matching || loading || !selectedResumeId">
+                <lucide-icon name="sparkles" class="lucide"></lucide-icon>{{ matching ? 'Analyzing…' : 'Analyze match' }}
+              </button>
+              <p class="hint mt-3">Model estimate — not a probability of being hired.</p>
+            </form>
+          </section>
+          <div class="stack">
+            <section class="card" *ngIf="loading || matching"><div class="card-body"><div class="skeleton skeleton-block"></div><div class="skeleton skeleton-line mt-4" style="width:60%"></div><div class="skeleton skeleton-line mt-4" style="width:85%"></div></div></section>
+            <ng-container *ngIf="!loading && !matching && result as match">
+              <section class="card"><div class="score-hero">
+                <div class="ring" style="width:150px;height:150px" role="img" [attr.aria-label]="scorePercent(match.score) + '% compatibility'">
+                  <svg width="150" height="150" viewBox="0 0 150 150"><circle class="ring-track" cx="75" cy="75" r="69" fill="none" stroke-width="12"></circle>
+                    <circle class="ring-value" cx="75" cy="75" r="69" fill="none" stroke-width="12" [attr.stroke-dasharray]="2 * 3.14159 * 69" [attr.stroke-dashoffset]="ringOffset(69)" [ngStyle]="{'stroke': match.predicted_class === 'good_fit' ? 'var(--success)' : match.predicted_class === 'no_fit' ? 'var(--danger)' : 'var(--warning)'}"></circle></svg>
+                  <div class="ring-label"><div class="ring-num" style="font-size:39px">{{ scorePercent(match.score) }}<span style="font-size:20px">%</span></div><div class="ring-cap">compatibility</div></div>
+                </div>
+                <div class="score-meta grow"><span class="fit" [ngClass]="fitClass(match.predicted_class)">{{ fitLabel(match.predicted_class) }}</span>
+                  <h2>{{ match.job.title || (source === 'paste' ? (jobTitle || 'Pasted job') : selectedJob?.title) }}</h2>
+                  <p class="text-sm">{{ match.job.company || selectedJob?.company || '' }} · Resume: {{ selectedResume?.title }}</p>
+                  <p class="text-xs muted flex items-center gap-1"><lucide-icon name="info" class="lucide icon-sm"></lucide-icon>Model estimate — not a probability of being hired.</p>
+                  <div class="flex gap-2 wrap mt-2"><a class="btn btn-primary btn-sm" [routerLink]="['/matching-report', match.id]"><lucide-icon name="file-chart-column" class="lucide"></lucide-icon>Rapport complet</a><button type="button" class="btn btn-secondary btn-sm save-btn" data-toggle="is-saved" data-label-on="Saved to tracker" data-label-off="Save to tracker" aria-pressed="false"><lucide-icon name="bookmark" class="lucide"></lucide-icon><span>Save to tracker</span></button><a class="btn btn-ghost btn-sm" routerLink="/skill-gap"><lucide-icon name="target" class="lucide"></lucide-icon>Skill gap</a></div>
+                </div>
+                <div style="min-width:220px" class="hide-mobile"><h4 class="mb-2 text-sm">Class estimates</h4>
+                  <div class="prob-row"><span>Good Fit</span><div class="progress" role="progressbar" [attr.aria-valuenow]="probabilityPercent(match.prob_good)" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" [style.width.%]="probabilityPercent(match.prob_good)"></div></div><span class="fw-600 text-sm" style="text-align:right">{{ probabilityPercent(match.prob_good) | number:'1.0-1' }}%</span></div>
+                  <div class="prob-row"><span>Potential Fit</span><div class="progress" role="progressbar" [attr.aria-valuenow]="probabilityPercent(match.prob_potential)" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar warning" [style.width.%]="probabilityPercent(match.prob_potential)"></div></div><span class="fw-600 text-sm" style="text-align:right">{{ probabilityPercent(match.prob_potential) | number:'1.0-1' }}%</span></div>
+                  <div class="prob-row"><span>No Fit</span><div class="progress" role="progressbar" [attr.aria-valuenow]="probabilityPercent(match.prob_no)" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar danger" [style.width.%]="probabilityPercent(match.prob_no)"></div></div><span class="fw-600 text-sm" style="text-align:right">{{ probabilityPercent(match.prob_no) | number:'1.0-1' }}%</span></div>
+                </div>
+              </div></section>
+              <section class="card"><div class="card-header"><div><h3><lucide-icon name="layers" class="lucide"></lucide-icon>Skills comparison</h3></div><span class="text-sm muted">{{ match.required_skills.length }} required skills</span></div>
+                <div class="card-body"><div class="skill-cols">
+                  <div class="skill-col match"><h4><lucide-icon name="circle-check" class="lucide icon-sm"></lucide-icon>Matching<span class="badge">{{ match.matched_skills.length }}</span></h4>
+                    <div class="chips"><span class="chip chip-match" *ngFor="let skill of match.matched_skills">{{ skill }}</span><span class="muted" *ngIf="!match.matched_skills.length">No matching skills found.</span></div>
+                  </div>
+                  <div class="skill-col missing"><h4><lucide-icon name="circle-x" class="lucide icon-sm"></lucide-icon>Missing<span class="badge">{{ match.missing_skills.length }}</span></h4>
+                    <div class="chips"><span class="chip chip-missing" *ngFor="let skill of match.missing_skills">{{ skill }}</span><span class="muted" *ngIf="!match.missing_skills.length">No missing skills.</span></div>
+                  </div>
+                </div></div>
+              </section>
+            </ng-container>
+          </div>
+        </div>
+        <div class="toast-stack" *ngIf="toastMessage"><div class="toast" [ngClass]="'toast-' + toastType" role="status" aria-live="polite">
+          <span class="toast-icon">{{ toastType === 'success' ? '✓' : '!' }}</span><div><div class="toast-title">{{ toastType === 'success' ? 'Success' : 'Error' }}</div><div class="toast-msg">{{ toastMessage }}</div></div>
+          <button type="button" class="icon-btn" aria-label="Dismiss notification" (click)="dismissToast()">×</button></div></div>
+        <ng-container *ngIf="false">
+        <div class="page-header"><div><h1>Job Matching</h1><p>Paste a job description to estimate how well your resume matches it, and why.</p></div><div class="page-actions"></div></div>
+        <div class="match-layout">
+          <section class="card match-form">
+            <form class="card-body" style="padding-top:24px" action="matching-report.html">
+              <div class="field"><label class="label" for="cvPick">Resume</label><select class="select" id="cvPick"><option>Amira_Khelifi_Data_Scientist.pdf (default)</option><option>Amira_ML_Engineer_v2.docx</option></select></div>
+              <div class="field"><span class="label">Job description</span>
+                <div class="segmented" role="tablist" data-tabs="#jdPanels"><button type="button" class="is-active" data-tab="paste"><lucide-icon name="clipboard" class="lucide icon-sm"></lucide-icon>Paste text</button>
+                  <button type="button" data-tab="url"><lucide-icon name="link" class="lucide icon-sm"></lucide-icon>Job URL</button><button type="button" data-tab="list"><lucide-icon name="briefcase" class="lucide icon-sm"></lucide-icon>From listings</button></div></div>
+              <div id="jdPanels" class="mt-3">
+                <div class="tab-panel is-active" data-panel="paste"><div class="field"><textarea class="textarea" aria-label="Job description">Junior Machine Learning Engineer — Nimbra
+
+We are looking for a junior ML engineer to join our applied NLP team.
+
+Requirements
+- 1+ years of experience with Python and Machine Learning
+- Experience with NLP and Sentence Transformers or Hugging Face
+- Solid SQL and Statistics
+- Familiarity with Docker and REST APIs (FastAPI)
+- Master's degree in Computer Science or Data Science
+
+Nice to have
+- PyTorch, MLOps, AWS
+- Good communication skills</textarea>
+                  <div class="flex justify-between items-center"><button type="button" class="card-link">Use a sample job description</button><span class="char-count">412 characters</span></div></div></div>
+                <div class="tab-panel" data-panel="url"><div class="field"><input class="input" type="url" placeholder="https://company.com/careers/job-123" aria-label="Job URL">
+                  <div class="notice notice-neutral mt-2"><lucide-icon name="info" class="lucide"></lucide-icon><p>Importing from a URL will be available with the backend.</p></div></div></div>
+                <div class="tab-panel" data-panel="list"><div class="field"><select class="select" aria-label="Job from listings"><option>Data Science Intern — HR Analytics — Novalyn</option><option>Junior Data Scientist — Quillmark</option><option>NLP Engineer — Document Matching — Nimbra</option><option>AI Engineer — Clinical NLP — Lumora Health</option><option>Business Intelligence Analyst — Ferncrest Bank</option><option>Recommendation Systems Data Scientist — Veltrix</option><option>Data Analyst Intern — Tessaro Analytics</option><option>Machine Learning Engineer — Bluecairn</option><option>Data Engineer — Harborly</option></select><p class="hint">Uses a job from the Job Search page.</p></div></div>
+              </div>
+              <button class="btn btn-primary btn-block btn-lg mt-6" type="button"><lucide-icon name="sparkles" class="lucide"></lucide-icon>Analyze match</button>
+              <p class="hint mt-3">The result is a model-generated estimate of resume–job compatibility, not a probability of being hired.</p>
+            </form>
+          </section>
+          <div class="stack">
+            <section class="card" data-reveal><div class="score-hero"><div class="ring" style="width:150px;height:150px" role="img" aria-label="72% compatibility"><svg width="150" height="150" viewBox="0 0 150 150"><circle class="ring-track" cx="75.0" cy="75.0" r="69.00" fill="none" stroke-width="12"></circle><circle class="ring-value" cx="75.0" cy="75.0" r="69.00" fill="none" stroke-width="12" style="stroke:var(--warning)" stroke-dasharray="433.54" stroke-dashoffset="433.54" data-target="121.39"></circle></svg><div class="ring-label"><div class="ring-num" style="font-size:39px">72<span style="font-size:20px">%</span></div><div class="ring-cap">compatibility</div></div></div>
+              <div class="score-meta grow"><span class="fit fit-potential">Potential Fit</span><h2>Junior Machine Learning Engineer</h2><p class="text-sm">Nimbra · Remote · Resume: Amira_Khelifi_Data_Scientist.pdf</p>
+                <p class="text-xs muted flex items-center gap-1"><lucide-icon name="info" class="lucide icon-sm"></lucide-icon>Model-generated estimate — not a hiring probability.</p>
+                <div class="flex gap-2 wrap mt-2"><a class="btn btn-primary btn-sm" routerLink="/matching-report"><lucide-icon name="file-chart-column" class="lucide"></lucide-icon>Full report</a>
+                  <button class="btn btn-secondary btn-sm" data-toggle="is-saved" aria-pressed="false"><lucide-icon name="bookmark" class="lucide"></lucide-icon>Save to tracker</button><a class="btn btn-ghost btn-sm" routerLink="/skill-gap"><lucide-icon name="target" class="lucide"></lucide-icon>Skill gap</a></div></div>
+              <div style="min-width:220px" class="hide-mobile"><h4 class="mb-2 text-sm">Class estimates <span class="info-tip" data-tooltip="Relative confidence for each class" tabindex="0"><lucide-icon name="info" class="lucide"></lucide-icon></span></h4><div class="prob-row"><span>Good Fit</span><div class="progress" role="progressbar" aria-valuenow="31" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="31"></div></div><span class="fw-600 text-sm" style="text-align:right">31%</span></div><div class="prob-row"><span>Potential Fit</span><div class="progress" role="progressbar" aria-valuenow="58" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar warning" data-value="58"></div></div><span class="fw-600 text-sm" style="text-align:right">58%</span></div><div class="prob-row"><span>No Fit</span><div class="progress" role="progressbar" aria-valuenow="11" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar danger" data-value="11"></div></div><span class="fw-600 text-sm" style="text-align:right">11%</span></div></div></div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="layers" class="lucide"></lucide-icon>Skills comparison</h3></div><span class="text-sm muted">10 required skills detected</span></div><div class="card-body"><div class="skill-cols"><div class="skill-col match"><h4><lucide-icon name="circle-check" class="lucide icon-sm"></lucide-icon>Matching<span class="badge">7</span></h4><div class="chips"><span class="chip chip-match">Python</span><span class="chip chip-match">Machine Learning</span><span class="chip chip-match">NLP</span><span class="chip chip-match">Sentence Transformers</span><span class="chip chip-match">SQL</span><span class="chip chip-match">Statistics</span><span class="chip chip-match">FastAPI</span></div></div><div class="skill-col partial"><h4><lucide-icon name="circle-dot" class="lucide icon-sm"></lucide-icon>Partial<span class="badge">2</span></h4><div class="chips"><span class="chip chip-partial">Hugging Face <span class="muted">(via Sentence Transformers)</span></span><span class="chip chip-partial">REST APIs <span class="muted">(via FastAPI)</span></span></div></div><div class="skill-col missing"><h4><lucide-icon name="circle-x" class="lucide icon-sm"></lucide-icon>Missing<span class="badge">1</span></h4><div class="chips"><span class="chip chip-missing">Docker</span></div></div></div><div class="mt-4 text-sm"><strong>Nice-to-have:</strong> <span class="chip chip-match" style="height:24px;margin:2px">Communication</span><span class="chip" style="height:24px;margin:2px">PyTorch</span><span class="chip" style="height:24px;margin:2px">MLOps</span><span class="chip" style="height:24px;margin:2px">AWS</span></div></div></section>
+            <div class="grid grid-2"><section class="card card-pad"><div class="compat"><span class="stat-icon orange"><lucide-icon name="briefcase" class="lucide"></lucide-icon></span><div class="grow"><div class="flex justify-between"><h4>Experience compatibility</h4><span class="fw-600">75%</span></div><p>1.5 years on your profile vs. 2 years requested.</p></div></div><div class="mt-3"><div class="progress" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="75"></div></div></div></section><section class="card card-pad"><div class="compat"><span class="stat-icon green"><lucide-icon name="graduation-cap" class="lucide"></lucide-icon></span><div class="grow"><div class="flex justify-between"><h4>Education compatibility</h4><span class="fw-600">100%</span></div><p>Master's-level degree vs. Master's requested.</p></div></div><div class="mt-3"><div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="100"></div></div></div></section></div>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="lightbulb" class="lucide"></lucide-icon>Why this result</h3></div></div><div class="card-body"><p>7 of 10 required skills found, 2 partially covered by related skills. Experience is slightly below the requirement; education meets it.</p><div class="mt-4 table-wrap"><table class="table factor-table"><thead><tr><th>Signal</th><th>Weight</th><th>Signal score</th><th>Contribution</th></tr></thead><tbody><tr><td class="fw-600">Required skills</td><td>60%</td><td style="min-width:140px"><div class="progress" role="progressbar" aria-valuenow="82" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="82"></div></div></td><td class="fw-600">+49</td></tr><tr><td class="fw-600">Experience</td><td>20%</td><td style="min-width:140px"><div class="progress" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="75"></div></div></td><td class="fw-600">+15</td></tr><tr><td class="fw-600">Education</td><td>10%</td><td style="min-width:140px"><div class="progress" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar success" data-value="100"></div></div></td><td class="fw-600">+10</td></tr><tr><td class="fw-600">Preferred skills</td><td>10%</td><td style="min-width:140px"><div class="progress" role="progressbar" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar danger" data-value="25"></div></div></td><td class="fw-600">+3</td></tr><tr><td class="fw-600">Total</td><td></td><td></td><td class="fw-600">72</td></tr></tbody></table></div><h4 class="mt-6 mb-2">Recommendations</h4><ul class="check-list"><li><lucide-icon name="arrow-right" class="lucide text-primary"></lucide-icon>Add evidence of Docker (a project, course or work example) if you have it — it is a required skill.</li><li><lucide-icon name="arrow-right" class="lucide text-primary"></lucide-icon>You list Sentence Transformers; mention any exposure to Hugging Face, or explain how it transfers.</li><li><lucide-icon name="arrow-right" class="lucide text-primary"></lucide-icon>The role asks for 1+ years. Highlight internships and substantial projects with dates and outcomes.</li><li><lucide-icon name="arrow-right" class="lucide text-primary"></lucide-icon>Tailor your summary to this role and quantify 2–3 results that match its responsibilities.</li></ul></div></section>
+            <section class="card "><div class="card-header"><div><h3><lucide-icon name="search" class="lucide"></lucide-icon>Keyword comparison</h3></div></div><div class="card-body"><div class="table-wrap"><table class="table"><thead><tr><th>Keyword</th><th>In job description</th><th>In your resume</th></tr></thead><tbody><tr><td class="fw-600">Python</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">Machine Learning</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">NLP</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">Sentence Transformers</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">SQL</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">Statistics</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">FastAPI</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">Hugging Face</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-warning"><lucide-icon name="circle-dot" class="lucide"></lucide-icon>Related: Sentence Transformers</span></td></tr><tr><td class="fw-600">REST APIs</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-warning"><lucide-icon name="circle-dot" class="lucide"></lucide-icon>Related: FastAPI</span></td></tr><tr><td class="fw-600">Docker</td><td><span class="badge badge-primary">Required</span></td><td><span class="badge badge-danger"><lucide-icon name="x" class="lucide"></lucide-icon>Not found</span></td></tr><tr><td class="fw-600">Communication</td><td><span class="badge ">Preferred</span></td><td><span class="badge badge-success"><lucide-icon name="check" class="lucide"></lucide-icon>In your resume</span></td></tr><tr><td class="fw-600">PyTorch</td><td><span class="badge ">Preferred</span></td><td><span class="badge badge-danger"><lucide-icon name="x" class="lucide"></lucide-icon>Not found</span></td></tr><tr><td class="fw-600">MLOps</td><td><span class="badge ">Preferred</span></td><td><span class="badge badge-danger"><lucide-icon name="x" class="lucide"></lucide-icon>Not found</span></td></tr><tr><td class="fw-600">AWS</td><td><span class="badge ">Preferred</span></td><td><span class="badge badge-danger"><lucide-icon name="x" class="lucide"></lucide-icon>Not found</span></td></tr></tbody></table></div></div></section>
+          </div>
+        </div>
+        </ng-container>
+      </main>
+    </div>
+  </div>
+  <div class="sidebar-overlay"></div>

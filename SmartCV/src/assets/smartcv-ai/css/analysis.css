@@ -1,0 +1,55 @@
+/* ==========================================================================
+   CV analysis and skill gap
+   ========================================================================== */
+.analysis-top { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: var(--s-5); }
+.quality-card { padding: var(--s-6); display: flex; flex-direction: column; align-items: center; text-align: center; gap: var(--s-3); }
+.quality-card .notice { text-align: left; }
+.section-scores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-3) var(--s-8); }
+.section-scores .progress-row + .progress-row { margin-top: 0; }
+.status-icon { width: 18px; height: 18px; }
+.status-icon.ok { color: var(--success); } .status-icon.warn { color: var(--warning); } .status-icon.bad { color: var(--danger); }
+
+.info-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5); }
+.kv { display: grid; grid-template-columns: 110px 1fr; gap: 8px var(--s-3); font-size: var(--fs-sm); }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; color: var(--text); font-weight: 500; word-break: break-word; }
+.mini-entry + .mini-entry { margin-top: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--border); }
+.mini-entry h4 { font-size: var(--fs-base); }
+.mini-entry p { font-size: var(--fs-sm); }
+
+.reco { display: flex; gap: var(--s-4); padding: var(--s-4); border: 1px solid var(--border); border-radius: var(--r); }
+.reco + .reco { margin-top: var(--s-3); }
+.reco h4 { font-size: var(--fs-base); }
+.reco p { font-size: var(--fs-sm); margin-top: 2px; }
+.reco .reco-done { margin-left: auto; flex-shrink: 0; }
+.reco.is-done { opacity: 0.55; }
+.reco.is-done h4 { text-decoration: line-through; }
+
+.kw-bar { display: grid; grid-template-columns: 140px 1fr 60px 80px; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); padding: 8px 0; }
+.kw-bar + .kw-bar { border-top: 1px solid var(--border); }
+.readability li { display: flex; gap: var(--s-3); padding: var(--s-3) 0; }
+.readability li + li { border-top: 1px solid var(--border); }
+.readability strong { font-size: var(--fs-base); }
+.readability p { font-size: var(--fs-sm); }
+
+/* Skill gap */
+.gap-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+.skill-level { display: grid; grid-template-columns: 150px 1fr 90px; gap: var(--s-3); align-items: center; font-size: var(--fs-sm); padding: 7px 0; }
+.missing-skill { display: flex; align-items: center; gap: var(--s-3); padding: var(--s-3) 0; }
+.missing-skill + .missing-skill { border-top: 1px solid var(--border); }
+.roadmap { position: relative; }
+.road-step { display: grid; grid-template-columns: 90px 1fr; gap: var(--s-4); position: relative; padding-bottom: var(--s-5); }
+.road-step .week { font-size: var(--fs-xs); font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.05em; padding-top: 3px; }
+.road-step .body { border-left: 2px solid var(--border); padding-left: var(--s-5); position: relative; }
+.road-step .body::before { content: ""; position: absolute; left: -7px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--primary); }
+.road-step.is-done .body::before { background: var(--success); border-color: var(--success); }
+.road-step h4 { font-size: var(--fs-base); display: flex; align-items: center; gap: var(--s-2); }
+.road-step p { font-size: var(--fs-sm); }
+
+@media (max-width: 720px) {
+  .section-scores, .info-grid, .gap-summary { grid-template-columns: minmax(0, 1fr); }
+  .kw-bar { grid-template-columns: 100px 1fr 44px; }
+  .kw-bar .badge { display: none; }
+  .skill-level { grid-template-columns: 110px 1fr 70px; }
+  .road-step { grid-template-columns: 1fr; gap: var(--s-2); }
+}

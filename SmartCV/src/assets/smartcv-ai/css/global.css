@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Global typography and utilities
+   ========================================================================== */
+body {
+  font-family: var(--font);
+  font-size: var(--fs-base);
+  line-height: var(--lh);
+  color: var(--text);
+  background: var(--bg);
+  transition: background-color var(--t) var(--ease), color var(--t) var(--ease);
+}
+
+h1, h2, h3, h4 { font-family: var(--font-display); line-height: var(--lh-tight); color: var(--text); letter-spacing: -0.015em; }
+h1 { font-size: var(--fs-2xl); font-weight: 700; }
+h2 { font-size: var(--fs-xl); font-weight: 700; }
+h3 { font-size: var(--fs-md); font-weight: 650; }
+h4 { font-size: var(--fs-base); font-weight: 650; }
+p { color: var(--text-2); }
+strong { font-weight: 600; color: var(--text); }
+small { font-size: var(--fs-xs); }
+code, kbd { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85em; background: var(--surface-hover); padding: 1px 6px; border-radius: 4px; }
+
+::selection { background: var(--primary-100); color: var(--text); }
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
+
+/* Lucide icons */
+[data-lucide], .lucide { width: 18px; height: 18px; stroke-width: 1.9; flex-shrink: 0; }
+.icon-sm, .icon-sm.lucide { width: 15px; height: 15px; }
+.icon-lg, .icon-lg.lucide { width: 22px; height: 22px; }
+
+/* Utilities */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0; }
+.muted { color: var(--muted); }
+.text-sm { font-size: var(--fs-sm); }
+.text-xs { font-size: var(--fs-xs); }
+.text-success { color: var(--success-text); }
+.text-warning { color: var(--warning-text); }
+.text-danger { color: var(--danger-text); }
+.text-primary { color: var(--primary); }
+.fw-600 { font-weight: 600; }
+.nowrap { white-space: nowrap; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.justify-between { justify-content: space-between; }
+.wrap { flex-wrap: wrap; }
+.gap-1 { gap: var(--s-1); } .gap-2 { gap: var(--s-2); } .gap-3 { gap: var(--s-3); } .gap-4 { gap: var(--s-4); } .gap-6 { gap: var(--s-6); }
+.mt-1 { margin-top: var(--s-1); } .mt-2 { margin-top: var(--s-2); } .mt-3 { margin-top: var(--s-3); } .mt-4 { margin-top: var(--s-4); } .mt-6 { margin-top: var(--s-6); }
+.mb-2 { margin-bottom: var(--s-2); } .mb-4 { margin-bottom: var(--s-4); }
+.ml-auto { margin-left: auto; }
+.w-full { width: 100%; }
+.grow { flex: 1; min-width: 0; }
+
+/* Page fade-in */
+.fade-in { animation: fadeIn var(--t-slow) var(--ease) both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Scroll reveal (animated by js/ui.js) */
+[data-reveal] { opacity: 0; transform: translateY(14px); transition: opacity 600ms var(--ease), transform 600ms var(--ease); }
+[data-reveal].is-visible { opacity: 1; transform: none; }
+[data-reveal="2"] { transition-delay: 80ms; } [data-reveal="3"] { transition-delay: 160ms; } [data-reveal="4"] { transition-delay: 240ms; }
+.pulse { animation: pulse 500ms var(--ease); }
+@keyframes pulse { 50% { transform: scale(1.04); } }

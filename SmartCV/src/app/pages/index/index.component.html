@@ -1,0 +1,208 @@
+<header class="site-nav" id="siteNav">
+    <div class="container">
+      <a routerLink="/index" class="brand" aria-label="SmartCV AI home"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a>
+      <nav class="site-links" aria-label="Primary">
+        <a routerLink="/index" fragment="features">Features</a><a routerLink="/index" fragment="how">How it works</a><a routerLink="/index" fragment="matching">Job matching</a><a routerLink="/index" fragment="pricing">Pricing</a><a routerLink="/index" fragment="faq">FAQ</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="icon-btn" data-action="site-theme" aria-label="Toggle dark mode"><lucide-icon name="moon" class="lucide"></lucide-icon></button>
+        <a routerLink="/login" class="btn btn-ghost hide-sm">Log in</a>
+        <a routerLink="/register" class="btn btn-primary hide-sm">Get started</a>
+        <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobilePanel"><lucide-icon name="menu" class="lucide"></lucide-icon></button>
+      </div>
+    </div>
+    <div class="mobile-panel" id="mobilePanel">
+      <a routerLink="/index" fragment="features">Features</a><a routerLink="/index" fragment="how">How it works</a><a routerLink="/index" fragment="matching">Job matching</a><a routerLink="/index" fragment="pricing">Pricing</a><a routerLink="/index" fragment="faq">FAQ</a>
+      <div class="flex gap-2 mt-3"><a routerLink="/login" class="btn btn-secondary grow">Log in</a><a routerLink="/register" class="btn btn-primary grow">Get started</a></div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow"><span class="badge badge-primary">New</span>Explainable resume ↔ job matching</span>
+        <h1>Your Career, <span class="accent">Powered by AI.</span></h1>
+        <p class="lead">SmartCV AI reads your resume, compares it with real job descriptions and tells you exactly which skills match, which are missing and what to change next.</p>
+        <div class="hero-ctas">
+          <a routerLink="/register" class="btn btn-primary btn-lg"><lucide-icon name="upload-cloud" class="lucide"></lucide-icon>Analyze my resume</a>
+          <a routerLink="/index" fragment="features" class="btn btn-secondary btn-lg">Explore Features<lucide-icon name="arrow-right" class="lucide"></lucide-icon></a>
+        </div>
+        <div class="hero-note"><span><lucide-icon name="circle-check" class="lucide"></lucide-icon>Free plan available</span><span><lucide-icon name="circle-check" class="lucide"></lucide-icon>PDF &amp; DOCX</span><span><lucide-icon name="circle-check" class="lucide"></lucide-icon>Explainable results</span></div>
+        <div class="mockup" aria-label="Product preview (illustration with demo data)">
+          <div class="mockup-bar"><i></i><i></i><i></i><span class="url">app.smartcv.ai/job-matching</span><span class="demo-tag ml-auto"><lucide-icon name="info" class="lucide"></lucide-icon>Demo data</span></div>
+          <div class="mockup-body">
+            <div class="mockup-side">
+              <div class="nav-link"><lucide-icon name="layout-dashboard" class="lucide"></lucide-icon>Dashboard</div>
+              <div class="nav-link"><lucide-icon name="scan-search" class="lucide"></lucide-icon>Resume Analysis</div>
+              <div class="nav-link is-active"><lucide-icon name="git-compare" class="lucide"></lucide-icon>Job Matching</div>
+              <div class="nav-link"><lucide-icon name="briefcase" class="lucide"></lucide-icon>Job Search</div>
+              <div class="nav-link"><lucide-icon name="target" class="lucide"></lucide-icon>Skill Gap</div>
+              <div class="nav-link"><lucide-icon name="square-kanban" class="lucide"></lucide-icon>Applications</div>
+            </div>
+            <div class="mockup-main">
+              <div class="card card-pad mock-score">
+                <div class="ring" style="width:104px;height:104px" role="img" aria-label="72% "><svg width="104" height="104" viewBox="0 0 104 104"><circle class="ring-track" cx="52.0" cy="52.0" r="47.00" fill="none" stroke-width="10"></circle><circle class="ring-value" cx="52.0" cy="52.0" r="47.00" fill="none" stroke-width="10" style="stroke:var(--warning)" stroke-dasharray="295.31" stroke-dashoffset="295.31" data-target="82.69"></circle></svg><div class="ring-label"><div class="ring-num" style="font-size:27px">72<span style="font-size:14px">%</span></div></div></div>
+                <div><span class="fit fit-potential">Potential Fit</span><h4 class="mt-2">Junior ML Engineer</h4><p class="text-sm">Nimbra · Remote</p><p class="text-xs muted mt-1">Model-generated estimate</p></div>
+              </div>
+              <div class="card card-pad">
+                <h4 class="mb-2">Why this result</h4>
+                <div class="progress-row"><span>Required skills</span><div class="progress"><div class="progress-bar success" data-value="78"></div></div><span class="value">78%</span></div>
+                <div class="progress-row"><span>Experience</span><div class="progress"><div class="progress-bar warning" data-value="60"></div></div><span class="value">60%</span></div>
+                <div class="progress-row"><span>Education</span><div class="progress"><div class="progress-bar success" data-value="100"></div></div><span class="value">100%</span></div>
+              </div>
+              <div class="card card-pad full">
+                <div class="flex justify-between items-center mb-2"><h4>Skills comparison</h4><span class="text-xs muted">7 required · 2 preferred</span></div>
+                <div class="chips">
+                  <span class="chip chip-match"><lucide-icon name="check" class="lucide"></lucide-icon>Python</span><span class="chip chip-match"><lucide-icon name="check" class="lucide"></lucide-icon>NLP</span>
+                  <span class="chip chip-match"><lucide-icon name="check" class="lucide"></lucide-icon>Sentence Transformers</span><span class="chip chip-match"><lucide-icon name="check" class="lucide"></lucide-icon>SQL</span>
+                  <span class="chip chip-partial"><lucide-icon name="circle-dot" class="lucide"></lucide-icon>Hugging Face</span><span class="chip chip-missing"><lucide-icon name="x" class="lucide"></lucide-icon>Docker</span>
+                  <span class="chip chip-missing"><lucide-icon name="x" class="lucide"></lucide-icon>PyTorch</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="logos" aria-label="Social proof (demo)">
+      <div class="container">
+        <p>Used by students and teams at <span class="demo-tag"><lucide-icon name="info" class="lucide"></lucide-icon>fictional demo companies</span></p>
+        <div class="logo-row"><span><lucide-icon name="layers" class="lucide"></lucide-icon>Novalyn</span><span><lucide-icon name="globe" class="lucide"></lucide-icon>Quillmark</span><span><lucide-icon name="cpu" class="lucide"></lucide-icon>Tessaro</span><span><lucide-icon name="rocket" class="lucide"></lucide-icon>Bluecairn</span><span><lucide-icon name="zap" class="lucide"></lucide-icon>Veltrix</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Features</span><h2>Everything between your resume and your next offer</h2><p>One workspace to understand your resume, find the right roles and close the gaps — with results you can actually explain.</p></div>
+        <div class="feature-grid">
+          <div class="card feature card-hover" data-reveal><div class="stat-icon "><lucide-icon name="scan-search" class="lucide"></lucide-icon></div><h3>Resume analysis</h3><p>Parse your resume into structured sections and get specific, prioritised fixes — not a vague score.</p></div>
+          <div class="card feature card-hover" data-reveal><div class="stat-icon green"><lucide-icon name="git-compare" class="lucide"></lucide-icon></div><h3>Resume ↔ job matching</h3><p>Paste any job description and see matched, partial and missing skills with a clear explanation.</p></div>
+          <div class="card feature card-hover" data-reveal><div class="stat-icon orange"><lucide-icon name="sparkles" class="lucide"></lucide-icon></div><h3>Personalised jobs</h3><p>Recommendations ranked by compatibility with your default resume, with the reasons behind each one.</p></div>
+          <div class="card feature card-hover" data-reveal><div class="stat-icon blue"><lucide-icon name="target" class="lucide"></lucide-icon></div><h3>Skill gap & learning plan</h3><p>Turn missing skills for your target role into a week-by-week learning roadmap.</p></div>
+          <div class="card feature card-hover" data-reveal><div class="stat-icon "><lucide-icon name="bot" class="lucide"></lucide-icon></div><h3>AI career assistant</h3><p>Rewrite summaries, sharpen bullet points and prepare for interviews in a chat.</p></div>
+          <div class="card feature card-hover" data-reveal><div class="stat-icon green"><lucide-icon name="square-kanban" class="lucide"></lucide-icon></div><h3>Application tracker</h3><p>A drag-and-drop board from Saved to Offer, with dates and notes for every application.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">How it works</span><h2>From upload to action in three steps</h2></div>
+        <div class="steps">
+          <div class="card step" data-reveal><div class="step-num">1</div><h3>Upload your resume</h3><p>Drop a PDF or DOCX. SmartCV extracts contact details, experience, education, projects and skills.</p></div>
+          <div class="card step" data-reveal><div class="step-num">2</div><h3>Compare with a job</h3><p>Paste a job description or pick a listing. The model estimates compatibility and explains why.</p></div>
+          <div class="card step" data-reveal><div class="step-num">3</div><h3>Improve and apply</h3><p>Follow prioritised recommendations, close skill gaps and track every application on your board.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="matching">
+      <div class="container">
+        <div class="split">
+          <div>
+            <span class="section-kicker">Resume analysis</span>
+            <h2>Know what to fix — and why it matters</h2>
+            <p>Instead of a single opaque number, SmartCV breaks your resume down section by section and flags the issues that most often hurt readability.</p>
+            <ul class="check-list">
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>Section completeness and missing sections</li>
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>Readability checks for common parsers — no fake “universal ATS score”</li>
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>Prioritised, concrete rewrite suggestions</li>
+            </ul>
+            <a routerLink="/register" class="btn btn-primary mt-6">Analyze my resume</a>
+          </div>
+          <div class="card preview-card">
+            <div class="flex justify-between items-center mb-4"><h3>Resume quality estimate</h3><span class="demo-tag"><lucide-icon name="info" class="lucide"></lucide-icon>Demo</span></div>
+            <div class="flex items-center gap-6"><div class="ring" style="width:104px;height:104px" role="img" aria-label="78% quality"><svg width="104" height="104" viewBox="0 0 104 104"><circle class="ring-track" cx="52.0" cy="52.0" r="47.00" fill="none" stroke-width="10"></circle><circle class="ring-value" cx="52.0" cy="52.0" r="47.00" fill="none" stroke-width="10" style="stroke:var(--success)" stroke-dasharray="295.31" stroke-dashoffset="295.31" data-target="64.97"></circle></svg><div class="ring-label"><div class="ring-num" style="font-size:27px">78<span style="font-size:14px">%</span></div><div class="ring-cap">quality</div></div></div>
+              <div class="grow">
+                <div class="progress-row"><span>Experience</span><div class="progress"><div class="progress-bar warning" data-value="72"></div></div><span class="value">72%</span></div>
+                <div class="progress-row"><span>Skills</span><div class="progress"><div class="progress-bar success" data-value="85"></div></div><span class="value">85%</span></div>
+                <div class="progress-row"><span>Metrics</span><div class="progress"><div class="progress-bar danger" data-value="35"></div></div><span class="value">35%</span></div>
+              </div></div>
+            <div class="notice notice-warning mt-6"><lucide-icon name="lightbulb" class="lucide"></lucide-icon><p><strong>High priority:</strong> add numbers to at least three experience bullets.</p></div>
+          </div>
+        </div>
+        <div class="split">
+          <div class="card preview-card">
+            <div class="flex justify-between items-center mb-4"><h3>Recommended for you</h3><span class="demo-tag"><lucide-icon name="info" class="lucide"></lucide-icon>Demo</span></div>
+            <div class="list-item"><div class="logo-tile" style="background:#8B5CF6">N</div><div class="grow"><div class="list-title">Data Science Intern — HR Analytics</div><div class="list-sub">Novalyn · Remote</div></div><span class="fit fit-good">Good Fit</span></div>
+            <div class="list-item"><div class="logo-tile" style="background:#0EA5A4">Q</div><div class="grow"><div class="list-title">Junior Data Scientist</div><div class="list-sub">Quillmark · Hybrid</div></div><span class="fit fit-good">Good Fit</span></div>
+            <div class="list-item"><div class="logo-tile" style="background:#EC4899">L</div><div class="grow"><div class="list-title">AI Engineer — Clinical NLP</div><div class="list-sub">Lumora Health · Remote</div></div><span class="fit fit-potential">Potential Fit</span></div>
+          </div>
+          <div>
+            <span class="section-kicker">Job matching</span>
+            <h2>Three clear outcomes: No, Potential or Good Fit</h2>
+            <p>The SmartCV model classifies each resume–job pair into one of three classes and shows the skills, experience and education signals behind the decision.</p>
+            <ul class="check-list">
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>Matched, partially matched and missing skills</li>
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>Experience and education compatibility</li>
+              <li><lucide-icon name="circle-check" class="lucide"></lucide-icon>A model estimate — never presented as a hiring probability</li>
+            </ul>
+            <a routerLink="/register" class="btn btn-primary mt-6">Try job matching</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="t-title">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Testimonials</span><h2 id="t-title">What early users say</h2><p><span class="demo-tag"><lucide-icon name="info" class="lucide"></lucide-icon>Fictional demo testimonials — not real users</span></p></div>
+        <div class="testimonials">
+          <figure class="card quote" data-reveal><blockquote>“The missing-skills list told me exactly which project to build before applying. Much clearer than a single score.”</blockquote><figcaption class="who"><span class="avatar">LD</span><div><strong>Leila D.</strong><div class="text-sm muted">Demo persona · Data science student</div></div></figcaption></figure>
+          <figure class="card quote" data-reveal><blockquote>“I rewrote my summary with the assistant and finally had bullets with numbers in them.”</blockquote><figcaption class="who"><span class="avatar">TR</span><div><strong>Tom R.</strong><div class="text-sm muted">Demo persona · Junior analyst</div></div></figcaption></figure>
+          <figure class="card quote" data-reveal><blockquote>“Ranking applicants with an explanation per candidate saves my first screening pass.”</blockquote><figcaption class="who"><span class="avatar">MS</span><div><strong>Maya S.</strong><div class="text-sm muted">Demo persona · Recruiter</div></div></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">Pricing</span><h2>Start free, upgrade when you need more</h2><p>Example pricing for the prototype.</p></div>
+        <div class="billing-toggle"><div class="segmented" role="group" aria-label="Billing period"><button class="is-active" data-billing="monthly">Monthly</button><button data-billing="yearly">Yearly <span class="badge badge-success">−20%</span></button></div></div>
+        <div class="pricing">
+          <div class="card plan"><div><h3>Free</h3><p class="text-sm mt-1">For a first check of your resume.</p></div><div class="price" data-monthly="€0" data-yearly="€0">€0<small> /month</small></div>
+            <ul class="check-list"><li><lucide-icon name="check" class="lucide"></lucide-icon>1 resume analysis per month</li><li><lucide-icon name="check" class="lucide"></lucide-icon>3 job matches per month</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Application tracker</li></ul>
+            <a routerLink="/register" class="btn btn-secondary btn-block">Get started</a></div>
+          <div class="card plan is-featured"><div><div class="flex justify-between items-center"><h3>Pro</h3><span class="badge badge-primary">Most popular</span></div><p class="text-sm mt-1">For an active job search.</p></div><div class="price" data-monthly="€12" data-yearly="€9.60">€12<small> /month</small></div>
+            <ul class="check-list"><li><lucide-icon name="check" class="lucide"></lucide-icon>Unlimited resume analyses</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Unlimited job matching &amp; reports</li><li><lucide-icon name="check" class="lucide"></lucide-icon>AI career assistant</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Skill-gap roadmap</li></ul>
+            <a routerLink="/register" [queryParams]="{ plan: 'pro' }" class="btn btn-primary btn-block">Start Pro trial</a></div>
+          <div class="card plan"><div><h3>Recruiter</h3><p class="text-sm mt-1">For hiring teams.</p></div><div class="price" data-monthly="€49" data-yearly="€39">€49<small> /month</small></div>
+            <ul class="check-list"><li><lucide-icon name="check" class="lucide"></lucide-icon>Unlimited job posts</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Candidate ranking per job</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Matching explanations</li><li><lucide-icon name="check" class="lucide"></lucide-icon>Shortlists</li></ul>
+            <a routerLink="/register" [queryParams]="{ role: 'recruiter' }" class="btn btn-secondary btn-block">Contact sales</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head"><span class="section-kicker">FAQ</span><h2>Frequently asked questions</h2></div>
+        <div class="faq">
+          <div class="accordion-item is-open"><button class="accordion-trigger" aria-expanded="true">Is the match score my chance of getting hired?<lucide-icon name="chevron-down" class="lucide"></lucide-icon></button>
+            <div class="accordion-panel"><div><p>No. The compatibility score is a model-generated estimate of how well your resume matches the text of a job description. It does not predict hiring decisions, which depend on many factors the model cannot see.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">Is the resume quality indicator an ATS score?<lucide-icon name="chevron-down" class="lucide"></lucide-icon></button>
+            <div class="accordion-panel"><div><p>No. There is no single universal ATS score — each applicant tracking system parses resumes differently. SmartCV shows a resume quality estimate plus concrete readability checks (headings, file type, layout) that commonly affect parsing.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">How does the matching work?<lucide-icon name="chevron-down" class="lucide"></lucide-icon></button>
+            <div class="accordion-panel"><div><p>The SmartCV model compares a resume and a job description using lexical similarity, sentence embeddings, skill coverage and experience signals, then classifies the pair as No Fit, Potential Fit or Good Fit. The results shown in this design prototype are example data.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">What happens to my resume?<lucide-icon name="chevron-down" class="lucide"></lucide-icon></button>
+            <div class="accordion-panel"><div><p>This design prototype does not upload or store anything. The production version will document storage, retention and deletion in its privacy policy.</p></div></div></div>
+          <div class="accordion-item"><button class="accordion-trigger" aria-expanded="false">Can recruiters use SmartCV?<lucide-icon name="chevron-down" class="lucide"></lucide-icon></button>
+            <div class="accordion-panel"><div><p>Yes. Switch to the recruiter workspace to publish jobs, rank candidates for each role and review matching explanations.</p></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container"><div class="cta-band"><h2>See how your resume matches your next role</h2><p>Upload a resume, paste a job description and get an explained result in under a minute.</p><a routerLink="/register" class="btn btn-primary btn-lg">Analyze my resume</a></div></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div><a routerLink="/index" class="brand"><span class="brand-mark"><lucide-icon name="sparkles" class="lucide"></lucide-icon></span><span class="brand-text">SmartCV <span>AI</span></span></a><p class="text-sm mt-3" style="max-width:300px">Explainable resume analysis and job matching for job seekers and recruiters.</p></div>
+        <div><h4>Product</h4><ul><li><a routerLink="/index" fragment="features">Features</a></li><li><a routerLink="/index" fragment="pricing">Pricing</a></li><li><a routerLink="/dashboard">Job seeker app</a></li><li><a routerLink="/recruiter-dashboard">Recruiter app</a></li></ul></div>
+        <div><h4>Resources</h4><ul><li><a routerLink="/index" fragment="how">How it works</a></li><li><a routerLink="/index" fragment="faq">FAQ</a></li></ul></div>
+        <div><h4>Account</h4><ul><li><a routerLink="/login">Log in</a></li><li><a routerLink="/register">Create account</a></li><li><a routerLink="/forgot-password">Reset password</a></li></ul></div>
+      </div>
+      <div class="footer-bottom"><span>© 2026 SmartCV AI — student prototype. All companies and people shown are fictional.</span><span>Privacy · Terms (placeholders)</span></div>
+    </div>
+  </footer>
